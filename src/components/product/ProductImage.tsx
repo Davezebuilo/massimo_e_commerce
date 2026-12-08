@@ -13,7 +13,8 @@ export function ProductImage({src, alt, ratio = 4 / 5, sizes, isPriority}: Props
         fill
         sizes={sizes}
         priority={isPriority}
-        // shortcut: SVG placeholders skip the optimizer; real photos (jpg/webp) are optimized.
+        style={{objectFit: 'cover'}}
+        // SVGs (e.g. pasted in the admin) skip the optimizer; photos are optimized.
         unoptimized={src.endsWith('.svg')}
       />
     </AspectRatio>

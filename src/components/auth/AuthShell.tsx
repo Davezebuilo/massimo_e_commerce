@@ -23,7 +23,7 @@ export function AuthShell({title, intro, children}: Props) {
             {/* Forms read ?next= / ?token= with useSearchParams, which needs a Suspense boundary. */}
             <Suspense fallback={<Skeleton height={240} />}>{children}</Suspense>
           </VStack>
-          <ProductImage src="/placeholder/editorial.svg" alt="Massimo studio" ratio={4 / 5} sizes="(min-width: 768px) 50vw, 0px" />
+          <ProductImage src="/images/editorial.jpg" alt="Massimo studio" ratio={4 / 5} sizes="(min-width: 768px) 50vw, 0px" />
         </Grid>
       </LayoutContent>
     </Layout>

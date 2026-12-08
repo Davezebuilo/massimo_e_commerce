@@ -40,7 +40,7 @@ function Hero() {
         </HStack>
       </VStack>
       <ProductImage
-        src="/placeholder/hero.svg"
+        src="/images/hero.jpg"
         alt="Model wearing the linen column dress and herringbone chain"
         sizes="(min-width: 768px) 50vw, 100vw"
         isPriority
@@ -50,8 +50,8 @@ function Hero() {
 }
 
 const departments = [
-  {href: '/clothing', label: 'Clothing', image: '/placeholder/dept-clothing.svg', note: 'Dresses, shirting and tailoring'},
-  {href: '/jewelry', label: 'Jewelry', image: '/placeholder/dept-jewelry.svg', note: 'Chains, rings, hoops and bracelets'},
+  {href: '/clothing', label: 'Clothing', image: '/images/dept-clothing.jpg', note: 'Dresses, shirting and tailoring'},
+  {href: '/jewelry', label: 'Jewelry', image: '/images/dept-jewelry.jpg', note: 'Chains, rings, hoops and bracelets'},
 ];
 
 function Departments() {
@@ -94,7 +94,7 @@ function Editorial() {
     <Section variant="ink" padding={0}>
       <Grid columns={{minWidth: 320, max: 2}} gap={0} align="center">
         <ProductImage
-          src="/placeholder/editorial.svg"
+          src="/images/editorial.jpg"
           alt="The Massimo studio"
           ratio={4 / 3}
           sizes="(min-width: 768px) 50vw, 100vw"

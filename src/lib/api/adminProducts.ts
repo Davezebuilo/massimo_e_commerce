@@ -63,9 +63,9 @@ export async function saveProduct(input: unknown): Promise<SaveProductResult> {
 /** Images already in the project, offered as quick picks until uploads (R2) exist. */
 export async function listProjectImages(): Promise<string[]> {
   if (!(await staffForAction())) return [];
-  const dir = path.join(process.cwd(), 'public', 'placeholder');
+  const dir = path.join(process.cwd(), 'public', 'images');
   const files = await readdir(dir).catch(() => []);
-  return files.filter((f) => /\.(svg|jpe?g|png|webp)$/i.test(f)).map((f) => `/placeholder/${f}`);
+  return files.filter((f) => /\.(svg|jpe?g|png|webp)$/i.test(f)).map((f) => `/images/${f}`);
 }
 
 const stockSchema = z.object({variantId: z.string().max(100), stock: z.number().int().min(0).max(100_000)});

@@ -30,7 +30,7 @@ function v(
 }
 
 const img = (name: string, alt: string, optionValue?: string) => ({
-  url: `/placeholder/${name}.svg`,
+  url: `/images/${name}.jpg`,
   alt,
   optionValue,
 });
@@ -134,15 +134,15 @@ import type {Collection} from '@/lib/types';
 
 export const collections: Collection[] = [
   {
-    id: 'col-new', slug: 'new', name: 'New arrivals', image: '/placeholder/hero.svg', tag: 'new',
+    id: 'col-new', slug: 'new', name: 'New arrivals', image: '/images/hero.jpg', tag: 'new',
     description: 'The latest pieces in clothing and jewelry.',
   },
   {
-    id: 'col-best', slug: 'bestsellers', name: 'Bestsellers', image: '/placeholder/dept-jewelry.svg', tag: 'bestseller',
+    id: 'col-best', slug: 'bestsellers', name: 'Bestsellers', image: '/images/dept-jewelry.jpg', tag: 'bestseller',
     description: 'The pieces our customers come back for.',
   },
   {
-    id: 'col-holiday', slug: 'holiday-edit', name: 'The Holiday Edit', image: '/placeholder/editorial.svg',
+    id: 'col-holiday', slug: 'holiday-edit', name: 'The Holiday Edit', image: '/images/editorial.jpg',
     productIds: ['p-dress', 'p-chain', 'p-hoops', 'p-tennis'],
     description: 'Linen, gold and a little sparkle for the season. Chosen by the studio.',
   },

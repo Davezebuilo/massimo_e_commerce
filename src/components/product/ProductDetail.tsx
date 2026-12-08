@@ -14,7 +14,6 @@ import {SelectableCard} from '@astryxdesign/core/SelectableCard';
 import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
 import {Divider} from '@astryxdesign/core/Divider';
 import {Link} from '@astryxdesign/core/Link';
-import {useToast} from '@astryxdesign/core/Toast';
 import {HeartIcon} from '@heroicons/react/24/outline';
 import {HeartIcon as HeartSolidIcon} from '@heroicons/react/24/solid';
 import type {Category, Product} from '@/lib/types';
@@ -25,6 +24,7 @@ import {MAX_PER_LINE} from '@/lib/bag';
 import {addToBag} from '@/lib/stores/bag';
 import {toggleWishlist, useWishlist} from '@/lib/stores/wishlist';
 import {deliveryAndReturns} from '@/config/policies';
+import {useBagDrawer} from '@/components/bag/BagDrawer';
 import {ProductImage} from './ProductImage';
 
 type Props = {product: Product; category: Category | null};
@@ -56,7 +56,7 @@ function Gallery({product, activeIndex, onSelect}: {product: Product; activeInde
 export function ProductDetail({product, category}: Props) {
   const currency = useCurrency();
   const wishlist = useWishlist();
-  const showToast = useToast();
+  const {open: openBag} = useBagDrawer();
   const [selection, setSelection] = useState<Selection>(() => defaultSelection(product));
   const [quantity, setQuantity] = useState(1);
   const [imageIndex, setImageIndex] = useState(0);
@@ -78,12 +78,7 @@ export function ProductDetail({product, category}: Props) {
   const add = () => {
     if (!variant || maxQuantity === 0) return;
     addToBag({productId: product.id, variantId: variant.id, quantity}, variant.stock);
-    const label = Object.values(variant.optionValues).join(' · ');
-    showToast({
-      body: `Added ${quantity} × ${product.name}${label ? ` (${label})` : ''} to your bag`,
-      endContent: <Button label="View bag" size="sm" href="/cart" />,
-      uniqueID: 'added-to-bag',
-    });
+    openBag(); // the drawer confirms what was added, as on ITURA
   };
 
   const stockNote =

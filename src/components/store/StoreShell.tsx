@@ -25,6 +25,7 @@ import type {Category, Department} from '@/lib/types';
 import {CurrencySelector} from './CurrencySelector';
 import {Button} from '@astryxdesign/core/Button';
 import {useBag} from '@/lib/stores/bag';
+import {BagDrawerProvider, useBagDrawer} from '@/components/bag/BagDrawer';
 import {bagCount} from '@/lib/bag';
 
 type Props = {
@@ -87,18 +88,19 @@ function Header({categories}: {categories: Props['categories']}) {
 
 function BagButton() {
   const count = bagCount(useBag());
-  // shortcut: links to /cart; becomes the cart drawer trigger when the drawer is built.
+  const {open} = useBagDrawer();
+  const icon = <Icon icon={ShoppingBagIcon} size="sm" />;
   return count > 0 ? (
     // Icon-only buttons drop endContent, so the count is the visible label; aria-label gives it meaning.
     <Button
       label={String(count)}
       aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
       variant="ghost"
-      href="/cart"
-      icon={<Icon icon={ShoppingBagIcon} size="sm" />}
+      icon={icon}
+      onClick={open}
     />
   ) : (
-    <IconButton label="Bag" tooltip="Bag" variant="ghost" href="/cart" icon={<Icon icon={ShoppingBagIcon} size="sm" />} />
+    <IconButton label="Bag" tooltip="Bag" variant="ghost" icon={icon} onClick={open} />
   );
 }
 
@@ -142,9 +144,11 @@ function Footer() {
 
 export function StoreShell({categories, children}: Props) {
   return (
-    <AppShell height="auto" variant="surface" banner={<AnnouncementBar />} topNav={<Header categories={categories} />}>
-      {children}
-      <Footer />
-    </AppShell>
+    <BagDrawerProvider>
+      <AppShell height="auto" variant="surface" banner={<AnnouncementBar />} topNav={<Header categories={categories} />}>
+        {children}
+        <Footer />
+      </AppShell>
+    </BagDrawerProvider>
   );
 }

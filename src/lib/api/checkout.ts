@@ -6,6 +6,7 @@ import type {Order} from '@/lib/types';
 import {resolveBag} from './bag';
 import {nextOrderNumber, orders} from './_mock/orders';
 import {getCustomer} from '@/lib/session';
+import {getSettings} from './settings';
 
 export type PlaceOrderResult =
   | {ok: true; orderId: string}
@@ -19,6 +20,8 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   const parsed = checkoutSchema.safeParse(input);
   if (!parsed.success) return {ok: false, message: 'Please check the highlighted details.', fields: fieldErrors(parsed.error)};
   const {contact, address, shippingOptionId, gift, currency, lines} = parsed.data;
+  const settings = await getSettings();
+  if (!settings.currencies.includes(currency)) return {ok: false, message: `We’re not taking payments in ${currency} right now. Switch currency in the footer.`};
 
   const items = await resolveBag(lines);
   if (items.length !== lines.length) return {ok: false, message: 'Some pieces in your bag are no longer available. Please review your bag.'};
@@ -28,10 +31,10 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   }
 
   const subtotal = items.reduce((sum, i) => sum + (i.prices[currency] as number) * i.quantity, 0);
-  const option = shippingOptions(address.country, address.state, currency, subtotal).find((o) => o.id === shippingOptionId);
+  const option = shippingOptions(address.country, address.state, currency, subtotal, settings.shipping).find((o) => o.id === shippingOptionId);
   if (!option) return {ok: false, message: 'That delivery option isn’t available for this address.', fields: {shippingOptionId: 'Choose a delivery option.'}};
 
-  const totals = orderTotals(subtotal, option, gift.wrap, currency);
+  const totals = orderTotals(subtotal, option, gift.wrap, currency, settings.giftWrapFee);
   const customer = await getCustomer().catch(() => null); // no request scope in unit tests
   const createdAt = new Date().toISOString();
   const order: Order = {

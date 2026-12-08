@@ -60,3 +60,22 @@ export function nextStatuses(status: OrderStatus, role: 'staff' | 'owner'): Orde
 export function canTransition(from: OrderStatus, to: OrderStatus, role: 'staff' | 'owner'): boolean {
   return nextStatuses(from, role).includes(to);
 }
+
+export type Role = 'customer' | 'staff' | 'owner';
+
+/**
+ * Why a role change isn't allowed, or null when it is. Only owners change roles; nobody changes
+ * their own (no accidental lock-out), and the last owner can't be demoted.
+ */
+export function roleChangeError(
+  actor: {id: string; role: Role},
+  target: {id: string; role: Role},
+  next: Role,
+  ownerCount: number,
+): string | null {
+  if (actor.role !== 'owner') return 'Only the owner can change team access.';
+  if (actor.id === target.id) return 'You can’t change your own access.';
+  if (target.role === next) return null;
+  if (target.role === 'owner' && next !== 'owner' && ownerCount <= 1) return 'The store needs at least one owner.';
+  return null;
+}

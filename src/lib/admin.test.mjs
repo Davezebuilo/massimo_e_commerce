@@ -32,3 +32,16 @@ test('order transitions follow the lifecycle and keep refunds for owners', () =>
   assert.equal(canTransition('shipped', 'refunded', 'owner'), true);
   assert.deepEqual(nextStatuses('cancelled', 'owner'), []);
 });
+
+import {roleChangeError} from './admin.ts';
+
+test('role changes need an owner, never touch yourself, and keep one owner', () => {
+  const owner = {id: 'o', role: 'owner'};
+  const staff = {id: 's', role: 'staff'};
+  assert.equal(roleChangeError(owner, staff, 'customer', 1), null);
+  assert.equal(roleChangeError(owner, staff, 'owner', 1), null);
+  assert.match(roleChangeError(staff, owner, 'customer', 2), /Only the owner/);
+  assert.match(roleChangeError(owner, owner, 'staff', 2), /your own/);
+  assert.match(roleChangeError(owner, {id: 'o2', role: 'owner'}, 'staff', 1), /at least one owner/);
+  assert.equal(roleChangeError(owner, {id: 'o2', role: 'owner'}, 'staff', 2), null);
+});

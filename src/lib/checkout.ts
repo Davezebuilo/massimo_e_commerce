@@ -1,34 +1,28 @@
 import {z} from 'zod';
 import {site, type Currency} from '@/config/site';
+import {defaultSettings, type Money, type ShippingRates} from '@/lib/settings';
 import {countries, nigerianStates} from '@/config/regions';
 
 // Shipping, gift and totals rules plus the checkout schema. Pure, so the client shows the same
 // numbers the server charges; the server always recomputes from catalog prices.
 
-type Money = Record<Currency, number>; // minor units
-
-// shortcut: flat placeholder rates; replace with the owner's real rates (Settings in the admin) or a courier API.
-const rates = {
-  lagosStandard: {NGN: 3_500_00, USD: 5_00, GBP: 4_00},
-  lagosExpress: {NGN: 7_000_00, USD: 10_00, GBP: 8_00},
-  nigeria: {NGN: 6_000_00, USD: 8_00, GBP: 6_00},
-  international: {NGN: 55_000_00, USD: 35_00, GBP: 28_00},
-} satisfies Record<string, Money>;
-
-/** Free Lagos standard delivery above this merchandise subtotal (matches the announcement bar). */
-const lagosFreeOver: Money = {NGN: 150_000_00, USD: 100_00, GBP: 80_00};
-
-export const giftWrapFee: Money = {NGN: 5_000_00, USD: 8_00, GBP: 6_00};
 export const GIFT_MESSAGE_MAX = 200;
 
 export type ShippingOption = {id: string; label: string; window: string; amount: number};
 
-export function shippingOptions(country: string, state: string | undefined, currency: Currency, subtotal: number): ShippingOption[] {
+/** Delivery choices for an address. Rates come from store settings (owner-editable). */
+export function shippingOptions(
+  country: string,
+  state: string | undefined,
+  currency: Currency,
+  subtotal: number,
+  rates: ShippingRates = defaultSettings.shipping,
+): ShippingOption[] {
   if (country !== 'NG') {
     return [{id: 'intl', label: 'International express', window: '5–10 working days', amount: rates.international[currency]}];
   }
   if (state === 'Lagos') {
-    const isFree = subtotal >= lagosFreeOver[currency];
+    const isFree = subtotal >= rates.lagosFreeOver[currency];
     return [
       {id: 'lagos-standard', label: 'Standard', window: '1–3 working days', amount: isFree ? 0 : rates.lagosStandard[currency]},
       {id: 'lagos-express', label: 'Same-day', window: 'Order by 12pm, delivered today', amount: rates.lagosExpress[currency]},
@@ -39,7 +33,13 @@ export function shippingOptions(country: string, state: string | undefined, curr
 
 export type Totals = {subtotal: number; shipping: number; giftWrap: number; total: number};
 
-export function orderTotals(subtotal: number, shipping: ShippingOption | undefined, wrap: boolean, currency: Currency): Totals {
+export function orderTotals(
+  subtotal: number,
+  shipping: ShippingOption | undefined,
+  wrap: boolean,
+  currency: Currency,
+  giftWrapFee: Money = defaultSettings.giftWrapFee,
+): Totals {
   const shippingAmount = shipping?.amount ?? 0;
   const giftWrap = wrap ? giftWrapFee[currency] : 0;
   return {subtotal, shipping: shippingAmount, giftWrap, total: subtotal + shippingAmount + giftWrap};

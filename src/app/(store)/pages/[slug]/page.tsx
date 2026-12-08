@@ -11,7 +11,10 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {Skeleton} from '@astryxdesign/core/Skeleton';
 import {Table} from '@astryxdesign/core/Table';
 import {contactDetails, contentPages, sizeCharts, type ContentPage} from '@/config/pages';
-import {giftWrapFee, shippingOptions} from '@/lib/checkout';
+import {shippingOptions} from '@/lib/checkout';
+import {getSettings} from '@/lib/api/settings';
+import type {StoreSettings} from '@/lib/settings';
+import type {Currency} from '@/config/site';
 import {formatMoney} from '@/lib/money';
 
 type Props = PageProps<'/pages/[slug]'>;
@@ -37,17 +40,18 @@ function Chart({chart, label}: {chart: {columns: string[]; rows: string[][]}; la
 }
 
 /** Delivery prices come from the same rules checkout charges, so this page can't drift from them. */
-function DeliveryRates() {
+function DeliveryRates({settings}: {settings: StoreSettings}) {
+  const r = settings.shipping;
   const fmt = (n: number) => (n === 0 ? 'Free' : formatMoney(n, 'NGN'));
-  const [lagos, sameDay] = shippingOptions('NG', 'Lagos', 'NGN', 0);
-  const [lagosFree] = shippingOptions('NG', 'Lagos', 'NGN', Number.MAX_SAFE_INTEGER);
-  const [nigeria] = shippingOptions('NG', 'Kano', 'NGN', 0);
-  const intl = (c: 'USD' | 'GBP' | 'NGN') => formatMoney(shippingOptions('GB', undefined, c, 0)[0].amount, c);
+  const [lagos, sameDay] = shippingOptions('NG', 'Lagos', 'NGN', 0, r);
+  const [lagosFree] = shippingOptions('NG', 'Lagos', 'NGN', Number.MAX_SAFE_INTEGER, r);
+  const [nigeria] = shippingOptions('NG', 'Kano', 'NGN', 0, r);
+  const intl = (c: Currency) => formatMoney(shippingOptions('GB', undefined, c, 0, r)[0].amount, c);
   const rows = [
-    {id: '1', zone: 'Lagos', option: `${lagos.label} (${lagos.window})`, price: `${fmt(lagos.amount)} · ${fmt(lagosFree.amount)} over ₦150,000`},
+    {id: '1', zone: 'Lagos', option: `${lagos.label} (${lagos.window})`, price: `${fmt(lagos.amount)} · ${fmt(lagosFree.amount)} over ${formatMoney(r.lagosFreeOver.NGN, 'NGN')}`},
     {id: '2', zone: 'Lagos', option: `${sameDay.label} (${sameDay.window})`, price: fmt(sameDay.amount)},
     {id: '3', zone: 'Rest of Nigeria', option: `${nigeria.label} (${nigeria.window})`, price: fmt(nigeria.amount)},
-    {id: '4', zone: 'International', option: 'Express (5–10 working days)', price: `${intl('USD')} · ${intl('GBP')} · ${intl('NGN')}`},
+    {id: '4', zone: 'International', option: 'Express (5–10 working days)', price: settings.currencies.map(intl).join(' · ')},
   ];
   return (
     <VStack gap={3}>
@@ -62,7 +66,7 @@ function DeliveryRates() {
         idKey="id"
         density="compact"
       />
-      <Text color="secondary">Gift wrapping is {formatMoney(giftWrapFee.NGN, 'NGN')} per order, chosen at checkout.</Text>
+      <Text color="secondary">Gift wrapping is {formatMoney(settings.giftWrapFee.NGN, 'NGN')} per order, chosen at checkout.</Text>
     </VStack>
   );
 }
@@ -94,7 +98,7 @@ function Contact() {
   );
 }
 
-function PageBody({page}: {page: ContentPage}) {
+function PageBody({page, settings}: {page: ContentPage; settings: StoreSettings}) {
   return (
     <VStack gap={8}>
       <VStack gap={3}>
@@ -104,7 +108,7 @@ function PageBody({page}: {page: ContentPage}) {
       {page.isPlaceholderLegal && (
         <Banner status="warning" title="Placeholder text" description="This page needs reviewed legal text before the store launches." collapsible={false} />
       )}
-      {page.slug === 'shipping-returns' && <DeliveryRates />}
+      {page.slug === 'shipping-returns' && <DeliveryRates settings={settings} />}
       {page.slug === 'size-guide' && (
         <>
           <Chart chart={sizeCharts.clothing} label="Clothing (cm)" />
@@ -129,7 +133,7 @@ async function Content({params}: Pick<Props, 'params'>) {
   const {slug} = await params;
   const page = contentPages.find((p) => p.slug === slug);
   if (!page) notFound();
-  return <PageBody page={page} />;
+  return <PageBody page={page} settings={await getSettings()} />;
 }
 
 export default function InfoPage({params}: Props) {

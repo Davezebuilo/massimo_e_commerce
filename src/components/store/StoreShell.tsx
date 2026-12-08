@@ -20,7 +20,8 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {HeartIcon, ShoppingBagIcon, UserIcon} from '@heroicons/react/24/outline';
 import {site} from '@/config/site';
-import {announcement, footerColumns} from '@/config/nav';
+import {footerColumns} from '@/config/nav';
+import type {Currency} from '@/config/site';
 import type {Category, Department} from '@/lib/types';
 import {CurrencySelector} from './CurrencySelector';
 import {Button} from '@astryxdesign/core/Button';
@@ -30,6 +31,9 @@ import {bagCount} from '@/lib/bag';
 
 type Props = {
   categories: Record<Department, Category[]>;
+  /** From store settings; an empty string hides the bar. */
+  announcement: string;
+  currencies: Currency[];
   children: React.ReactNode;
 };
 
@@ -104,7 +108,7 @@ function BagButton() {
   );
 }
 
-function AnnouncementBar() {
+function AnnouncementBar({announcement}: {announcement: string}) {
   return (
     <Section variant="muted" padding={1.5}>
       <Stack direction="horizontal" justify="center">
@@ -114,7 +118,7 @@ function AnnouncementBar() {
   );
 }
 
-function Footer() {
+function Footer({currencies}: {currencies: Currency[]}) {
   return (
     <Section dividers={['top']} paddingBlock={10} paddingInline={6}>
       <Stack gap={8}>
@@ -135,19 +139,19 @@ function Footer() {
         <Divider />
         <Stack direction="horizontal" justify="between" align="center" wrap="wrap" gap={2}>
           <Text type="supporting" color="secondary">© {site.name}</Text>
-          <CurrencySelector />
+          <CurrencySelector currencies={currencies} />
         </Stack>
       </Stack>
     </Section>
   );
 }
 
-export function StoreShell({categories, children}: Props) {
+export function StoreShell({categories, announcement, currencies, children}: Props) {
   return (
     <BagDrawerProvider>
-      <AppShell height="auto" variant="surface" banner={<AnnouncementBar />} topNav={<Header categories={categories} />}>
+      <AppShell height="auto" variant="surface" banner={announcement ? <AnnouncementBar announcement={announcement} /> : undefined} topNav={<Header categories={categories} />}>
         {children}
-        <Footer />
+        <Footer currencies={currencies} />
       </AppShell>
     </BagDrawerProvider>
   );

@@ -1,5 +1,3 @@
-export const announcement = 'Complimentary delivery in Lagos on orders over ₦150,000';
-
 export const footerColumns = [
   {
     title: 'Shop',

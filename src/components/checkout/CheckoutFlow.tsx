@@ -26,11 +26,11 @@ import {
   contactSchema,
   fieldErrors,
   GIFT_MESSAGE_MAX,
-  giftWrapFee,
   orderTotals,
   shippingOptions,
 } from '@/lib/checkout';
 import {formatMoney} from '@/lib/money';
+import type {Money, ShippingRates} from '@/lib/settings';
 import {subtotal as bagSubtotal} from '@/lib/bag';
 import {useCurrency} from '@/lib/useCurrency';
 import {clearBag, useBagItems} from '@/lib/stores/bag';
@@ -41,7 +41,7 @@ const STEPS = ['Details', 'Delivery', 'Review'] as const;
 
 type Address = {fullName: string; line1: string; line2: string; city: string; state: string; postcode: string; country: string};
 
-export function CheckoutFlow() {
+export function CheckoutFlow({shipping: rates, giftWrapFee}: {shipping: ShippingRates; giftWrapFee: Money}) {
   const router = useRouter();
   const currency = useCurrency();
   const {items, isLoading} = useBagItems();
@@ -60,10 +60,10 @@ export function CheckoutFlow() {
   // Everything below is derived on each render, so the summary never disagrees with the form.
   const isNigeria = address.country === 'NG';
   const sub = bagSubtotal(items, currency);
-  const options = shippingOptions(address.country, isNigeria ? address.state || undefined : undefined, currency, sub.amount);
+  const options = shippingOptions(address.country, isNigeria ? address.state || undefined : undefined, currency, sub.amount, rates);
   const hasAddressForRates = !isNigeria || !!address.state;
   const shipping = options.find((o) => o.id === shippingId) ?? (hasAddressForRates ? options[0] : undefined);
-  const totals = orderTotals(sub.amount, shipping, gift.wrap, currency);
+  const totals = orderTotals(sub.amount, shipping, gift.wrap, currency, giftWrapFee);
   const blocked = items.find((i) => i.stock < i.quantity || i.prices[currency] === undefined);
 
   const addressInput = {

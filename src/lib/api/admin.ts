@@ -32,3 +32,14 @@ export async function adminDashboard() {
   const [allOrders, allProducts] = await Promise.all([adminListOrders(), adminListProducts()]);
   return {orders: allOrders, stats: dashboardStats(allOrders, allProducts, Date.now())};
 }
+
+import {users} from './_mock/users';
+import type {Customer} from '@/lib/types';
+
+/** People with admin access. */
+export async function adminListTeam(): Promise<Customer[]> {
+  return [...users.values()]
+    .filter((u) => u.role !== 'customer')
+    .map((u) => ({id: u.id, email: u.email, name: u.name, role: u.role, createdAt: u.createdAt}))
+    .sort((a, b) => (a.role === b.role ? a.name.localeCompare(b.name) : a.role === 'owner' ? -1 : 1));
+}

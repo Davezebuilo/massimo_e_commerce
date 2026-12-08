@@ -12,6 +12,7 @@ import {
   CubeIcon,
   ShoppingBagIcon,
   ArrowTopRightOnSquareIcon,
+  Cog6ToothIcon,
 } from '@heroicons/react/24/outline';
 import {signOut} from '@/lib/api/auth';
 import {site} from '@/config/site';
@@ -59,6 +60,7 @@ export function AdminShell({name, role, children}: Props) {
             {items.map((i) => (
               <SideNavItem key={i.href} label={i.label} href={i.href} icon={i.icon} isSelected={isSelected(i.href)} />
             ))}
+            {role === 'owner' && <SideNavItem label="Settings" href="/admin/settings" icon={Cog6ToothIcon} isSelected={isSelected('/admin/settings')} />}
           </SideNavSection>
           <SideNavSection title="Shortcuts">
             <SideNavItem label="View store" href="/" icon={ArrowTopRightOnSquareIcon} />

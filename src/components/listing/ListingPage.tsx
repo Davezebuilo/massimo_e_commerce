@@ -1,0 +1,123 @@
+import {Suspense} from 'react';
+import {cookies} from 'next/headers';
+import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
+import {VStack, HStack} from '@astryxdesign/core/Stack';
+import {Grid} from '@astryxdesign/core/Grid';
+import {Heading} from '@astryxdesign/core/Heading';
+import {Text} from '@astryxdesign/core/Text';
+import {Button} from '@astryxdesign/core/Button';
+import {Skeleton} from '@astryxdesign/core/Skeleton';
+import {EmptyState} from '@astryxdesign/core/EmptyState';
+import {departmentCopy} from '@/config/departments';
+import {listCategories, listFacets, listProducts} from '@/lib/api/catalog';
+import {CURRENCY_COOKIE, parseCurrency} from '@/lib/currency';
+import {filtersFromSearchParams} from '@/lib/filtering';
+import type {Category, Department} from '@/lib/types';
+import {ProductGrid} from '@/components/product/ProductGrid';
+import {ListingToolbar} from './ListingToolbar';
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+type Props = {department: Department; category?: Category; searchParams: SearchParams};
+
+async function Results({department, category, searchParams}: Props) {
+  const scope = {department, categorySlug: category?.slug};
+  const [params, facets, jar] = await Promise.all([searchParams, listFacets(scope), cookies()]);
+  const filters = filtersFromSearchParams(params, facets);
+  const products = await listProducts({
+    ...scope,
+    ...filters,
+    currency: parseCurrency(jar.get(CURRENCY_COOKIE)?.value),
+  });
+  const base = category ? `/${department}/${category.slug}` : `/${department}`;
+
+  return (
+    <VStack gap={6}>
+      <ListingToolbar
+        facets={facets}
+        filters={{options: filters.options ?? {}, inStockOnly: !!filters.inStockOnly, sort: filters.sort ?? 'featured'}}
+        resultCount={products.length}
+      />
+      {products.length ? (
+        <ProductGrid products={products} />
+      ) : (
+        <EmptyState
+          title="Nothing matches these filters"
+          description="Try removing a filter to see more pieces."
+          actions={<Button label="Clear filters" href={base} />}
+        />
+      )}
+    </VStack>
+  );
+}
+
+function ResultsSkeleton() {
+  return (
+    <VStack gap={6}>
+      <Skeleton height={32} width={200} />
+      <Grid columns={{minWidth: 150, max: 4}} columnGap={4} rowGap={8}>
+        {[0, 1, 2, 3].map((i) => (
+          <VStack key={i} gap={2}>
+            <Skeleton height={320} radius="none" index={i} />
+            <Skeleton height={16} width="60%" index={i} />
+          </VStack>
+        ))}
+      </Grid>
+    </VStack>
+  );
+}
+
+/** Route-level fallback: lets every department/category link share one instant App Shell. */
+export function ListingSkeleton() {
+  return (
+    <Layout height="auto" contentWidth={1280}>
+      <LayoutContent isScrollable={false} padding={6}>
+        <VStack gap={8} paddingBlock={6}>
+          <VStack gap={3}>
+            <Skeleton height={56} width={260} />
+            <Skeleton height={20} width={420} />
+          </VStack>
+          <ResultsSkeleton />
+        </VStack>
+      </LayoutContent>
+    </Layout>
+  );
+}
+
+export async function ListingPage({department, category, searchParams}: Props) {
+  const categories = await listCategories(department);
+  const copy = departmentCopy[department];
+  return (
+    <Layout height="auto" contentWidth={1280}>
+      <LayoutContent isScrollable={false} padding={6}>
+        <VStack gap={8} paddingBlock={6}>
+          <VStack gap={3}>
+            {category && (
+              <Text type="label" color="secondary">
+                {copy.title.toUpperCase()}
+              </Text>
+            )}
+            <Heading level={1} type="display-2">
+              {category?.name ?? copy.title}
+            </Heading>
+            {!category && <Text color="secondary">{copy.intro}</Text>}
+          </VStack>
+          <HStack gap={2} wrap="wrap">
+            <Button label="All" size="sm" variant={category ? 'secondary' : 'primary'} href={`/${department}`} />
+            {categories.map((c) => (
+              <Button
+                key={c.id}
+                label={c.name}
+                size="sm"
+                variant={c.id === category?.id ? 'primary' : 'secondary'}
+                href={`/${department}/${c.slug}`}
+              />
+            ))}
+          </HStack>
+          <Suspense fallback={<ResultsSkeleton />}>
+            <Results department={department} category={category} searchParams={searchParams} />
+          </Suspense>
+        </VStack>
+      </LayoutContent>
+    </Layout>
+  );
+}

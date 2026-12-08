@@ -43,13 +43,24 @@ export type Product = {
   variants: Variant[];
 };
 
+export const sortOptions = ['featured', 'newest', 'price-asc', 'price-desc'] as const;
+export type SortOption = (typeof sortOptions)[number];
+
 export type ProductFilters = {
   department?: Department;
   categorySlug?: string;
   tag?: string;
   limit?: number;
-  sort?: 'featured' | 'newest' | 'price-asc' | 'price-desc';
+  /** Option name → accepted values, e.g. {Size: ['S', 'M'], Finish: ['18k Gold']}. OR within, AND across. */
+  options?: Record<string, string[]>;
+  inStockOnly?: boolean;
+  sort?: SortOption;
+  /** Currency that price sorting uses. */
+  currency?: Currency;
 };
+
+/** Filterable option values available in a listing, e.g. {Size: ['S', 'M'], Finish: [...]} */
+export type Facets = Record<string, string[]>;
 
 export type OrderStatus =
   | 'pending_payment'

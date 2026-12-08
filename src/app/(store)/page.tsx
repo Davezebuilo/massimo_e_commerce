@@ -8,7 +8,7 @@ import {ClickableCard} from '@astryxdesign/core/ClickableCard';
 import {Section} from '@astryxdesign/core/Section';
 import {listProducts} from '@/lib/api/catalog';
 import type {Product} from '@/lib/types';
-import {ProductCard} from '@/components/product/ProductCard';
+import {ProductGrid} from '@/components/product/ProductGrid';
 import {ProductImage} from '@/components/product/ProductImage';
 
 // Copy and images are placeholders until brand photography and campaign copy exist.
@@ -81,11 +81,7 @@ function ProductRow({eyebrow, title, href, products}: {eyebrow: string; title: s
         </VStack>
         <Button label="Shop all" href={href} />
       </HStack>
-      <Grid columns={{minWidth: 150, max: 4}} columnGap={4} rowGap={8}>
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-      </Grid>
+      <ProductGrid products={products} />
     </VStack>
   );
 }

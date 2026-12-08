@@ -36,7 +36,7 @@ async function Confirmation({params}: Pick<Props, 'params'>) {
     <Grid columns={{minWidth: 340, max: 2}} gap={10} align="start">
       <VStack gap={8}>
         <VStack gap={3}>
-          <Text type="label" color="secondary">ORDER {order.number}</Text>
+          <Text type="supporting" color="secondary">Order {order.number}</Text>
           <Heading level={1} type="display-2">Thank you, {a.fullName.split(' ')[0]}</Heading>
           <Text color="secondary">
             We’ve received your order and will email {order.email} when it ships.

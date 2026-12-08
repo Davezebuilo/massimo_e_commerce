@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {Cormorant_Garamond, Inter} from 'next/font/google';
+import {Cormorant_Garamond, Instrument_Sans} from 'next/font/google';
 import {Providers} from '@/components/Providers';
 import {site} from '@/config/site';
 import './globals.css';
@@ -10,7 +10,7 @@ const display = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
 });
-const body = Inter({variable: '--font-body', subsets: ['latin']});
+const body = Instrument_Sans({variable: '--font-body', subsets: ['latin']});
 
 export const metadata: Metadata = {
   title: {default: site.name, template: `%s · ${site.name}`},

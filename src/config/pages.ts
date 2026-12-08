@@ -16,17 +16,17 @@ export const contentPages: ContentPage[] = [
   {
     slug: 'about',
     title: 'About Massimo',
-    intro: 'Clothing and fine jewelry, made in small runs and finished by hand.',
+    intro: 'Clothing and fine jewelry from a small studio in Lagos.',
     sections: [
-      {heading: 'How we work', paragraphs: ['Every piece starts in our studio. We cut clothing in limited quantities and polish each chain and ring by hand before it leaves us, so what you wear stays rare.']},
-      {heading: 'Materials', paragraphs: ['Jewelry is made in 18k gold vermeil and solid sterling silver. Clothing is cut from washed linen, cotton poplin and fine merino chosen for how they wear over time.']},
+      {heading: 'How we work', paragraphs: ['We keep the collection small and add pieces slowly, so each one earns its place in a wardrobe.']},
+      {heading: 'Materials', paragraphs: ['Jewelry comes in 18k gold and sterling silver finishes. Clothing is cut from washed linen, cotton poplin and fine merino, chosen for how they wear over time.']},
       {heading: 'Made to be kept', paragraphs: ['We design fewer pieces, better. If something needs care or repair, write to us and we will help.']},
     ],
   },
   {
     slug: 'shipping-returns',
     title: 'Shipping & Returns',
-    intro: 'Delivery across Nigeria and to over 40 countries, with easy returns on unworn pieces.',
+    intro: 'Delivery across Nigeria and abroad, with returns on unworn pieces within 14 days.',
     sections: [
       {heading: 'Processing', paragraphs: ['Orders placed before 12pm on a working day are prepared the same day. You will receive an email with tracking when your order ships.']},
       {heading: 'Returns', paragraphs: ['Return unworn pieces in their original packaging within 14 days of delivery for a refund to your original payment method.', 'For hygiene reasons, pierced earrings cannot be returned unless faulty.']},

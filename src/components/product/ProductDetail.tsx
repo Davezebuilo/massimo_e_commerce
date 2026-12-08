@@ -26,6 +26,8 @@ import {toggleWishlist, useWishlist} from '@/lib/stores/wishlist';
 import {deliveryAndReturns} from '@/config/policies';
 import {useBagDrawer} from '@/components/bag/BagDrawer';
 import {ProductImage} from './ProductImage';
+import {FinishChip} from './FinishChip';
+import {swatchOptions} from '@/config/swatches';
 
 type Props = {product: Product; category: Category | null};
 
@@ -108,7 +110,7 @@ export function ProductDetail({product, category}: Props) {
             )}
           </HStack>
           <Heading level={1} type="display-2">{product.name}</Heading>
-          <Text type="large">{price ? formatMoney(price.amount, currency) : `Unavailable in ${currency}`}</Text>
+          <Text type="large" color={price ? 'accent' : 'secondary'}>{price ? formatMoney(price.amount, currency) : `Unavailable in ${currency}`}</Text>
         </VStack>
 
         <Text color="secondary" textWrap="pretty">{product.description}</Text>
@@ -125,6 +127,7 @@ export function ProductDetail({product, category}: Props) {
                     key={value}
                     value={value}
                     label={value}
+                    icon={swatchOptions.includes(option.name) ? <FinishChip value={value} /> : undefined}
                     isDisabled={!isAvailable(product, option.name, value) && selection[option.name] !== value}
                   />
                 ))}

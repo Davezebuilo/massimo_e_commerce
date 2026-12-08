@@ -114,24 +114,24 @@ export const massimoTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "light-dark(#faf8f4, #faf8f4)",
-    "--color-background-body": "light-dark(#faf8f4, #faf8f4)",
+    "--color-background-surface": "light-dark(#ffffff, #ffffff)",
+    "--color-background-body": "light-dark(#ffffff, #ffffff)",
     "--color-background-card": "light-dark(#ffffff, #ffffff)",
-    "--color-background-popover": "light-dark(#ffffff, #1e1b17)",
-    "--color-background-muted": "light-dark(#f1ede6, #f1ede6)",
-    "--color-accent": "light-dark(#111111, #111111)",
-    "--color-accent-muted": "light-dark(#d4d4d4, #474747)",
+    "--color-background-popover": "light-dark(#ffffff, #1d1b19)",
+    "--color-background-muted": "light-dark(#f5f4f2, #f5f4f2)",
+    "--color-accent": "light-dark(#7a5a22, #7a5a22)",
+    "--color-accent-muted": "light-dark(#f9cd87, #5f4000)",
     "--color-neutral": "light-dark(#0000000F, #ffffff1A)",
     "--color-overlay": "light-dark(#00000080, #000000CC)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-primary": "light-dark(#000000, #ffffff)",
-    "--color-text-secondary": "light-dark(#4b463e, #a39e94)",
-    "--color-text-disabled": "light-dark(#979187, #56524b)",
-    "--color-text-accent": "light-dark(#111111, #c6c6c6)",
+    "--color-text-primary": "light-dark(#161514, #161514)",
+    "--color-text-secondary": "light-dark(#5c5852, #5c5852)",
+    "--color-text-disabled": "light-dark(#928e89, #53514d)",
+    "--color-text-accent": "light-dark(#6b4f1c, #e8bf7f)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
-    "--color-on-light": "light-dark(#13110d, #12110e)",
-    "--color-on-accent": "light-dark(#faf8f4, #faf8f4)",
+    "--color-on-light": "light-dark(#12110f, #12110f)",
+    "--color-on-accent": "light-dark(#ffffff, #ffffff)",
     "--color-on-success": "light-dark(#ffffff, #111111)",
     "--color-on-error": "light-dark(#ffffff, #111111)",
     "--color-on-warning": "#111111",
@@ -146,10 +146,10 @@ export const massimoTheme = {
     "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
     "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
     "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
-    "--color-icon-accent": "light-dark(#111111, #c6c6c6)",
+    "--color-icon-accent": "light-dark(#6b4f1c, #e8bf7f)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
-    "--color-icon-secondary": "light-dark(#706b61, #a39e94)",
-    "--color-icon-disabled": "light-dark(#979187, #56524b)",
+    "--color-icon-secondary": "light-dark(#6b6763, #9f9c98)",
+    "--color-icon-disabled": "light-dark(#928e89, #53514d)",
     "--color-success": "light-dark(#198100, #64af4c)",
     "--color-warning": "#ffce2f",
     "--color-error": "light-dark(#c9303a, #ff705d)",
@@ -157,9 +157,9 @@ export const massimoTheme = {
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
     "--color-border": "light-dark(#00000014, #ffffff1a)",
-    "--color-border-emphasized": "light-dark(#d6d4d0, #56524b)",
-    "--color-border-control": "light-dark(#8a847a, #7d776e)",
-    "--color-skeleton": "light-dark(#d6d4d0, #56524b)",
+    "--color-border-emphasized": "light-dark(#d5d4d2, #53514d)",
+    "--color-border-control": "light-dark(#84807c, #77746f)",
+    "--color-skeleton": "light-dark(#d5d4d2, #53514d)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(#000000, #ffffff)",
     "--color-background-red": "light-dark(#ffc4be, #5b2b28)",
@@ -217,14 +217,32 @@ export const massimoTheme = {
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
     "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
-    "--color-background-inverted": "light-dark(#1e1b16, #f1f0ef)",
-    "--focus-outline-color": "light-dark(#111111, #ababab)"
+    "--color-background-inverted": "light-dark(#1d1b19, #f1f1f0)",
+    "--focus-outline-color": "light-dark(#7a5a22, #d0a358)"
   },
   localTokens: {
-    "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
+    "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
+    "--massimo-gold-light": "#ecd9a6",
+    "--massimo-gold": "#c9a55c",
+    "--massimo-gold-shade": "#8f6d2e",
+    "--massimo-silver-light": "#f4f5f6",
+    "--massimo-silver": "#c4c7cb",
+    "--massimo-silver-shade": "#868a90",
+    "--massimo-ink": "#161514",
+    "--massimo-on-ink": "#f5f4f2",
+    "--massimo-on-ink-secondary": "#b5b0a8"
   },
   __localTokenOwners: {
-    "--astryx-theme-neutral-color-status-fill-accent": "neutral"
+    "--astryx-theme-neutral-color-status-fill-accent": "neutral",
+    "--massimo-gold-light": "massimo",
+    "--massimo-gold": "massimo",
+    "--massimo-gold-shade": "massimo",
+    "--massimo-silver-light": "massimo",
+    "--massimo-silver": "massimo",
+    "--massimo-silver-shade": "massimo",
+    "--massimo-ink": "massimo",
+    "--massimo-on-ink": "massimo",
+    "--massimo-on-ink-secondary": "massimo"
   },
   __localTokenLineage: ["neutral","massimo"],
   components: {
@@ -279,6 +297,24 @@ export const massimoTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
+      },
+      "type:display-1+level:1": {
+        "fontSize": "clamp(2.75rem, 2rem + 3.2vw, 4.5rem)",
+        "lineHeight": "1.04",
+        "letterSpacing": "-0.02em",
+        "fontWeight": "400"
+      },
+      "type:display-2+level:1": {
+        "fontSize": "clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem)",
+        "lineHeight": "1.08",
+        "letterSpacing": "-0.015em",
+        "fontWeight": "400"
+      },
+      "type:display-2+level:2": {
+        "fontSize": "clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem)",
+        "lineHeight": "1.08",
+        "letterSpacing": "-0.015em",
+        "fontWeight": "400"
       }
     },
     "text": {
@@ -321,16 +357,22 @@ export const massimoTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
+      },
+      "color:ink-accent": {
+        "color": "var(--massimo-gold)"
+      },
+      "color:ink-secondary": {
+        "color": "var(--massimo-on-ink-secondary)"
       }
     },
     "item": {
       "selected": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#c9c6c1"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
@@ -338,10 +380,10 @@ export const massimoTheme = {
       "selected": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#c9c6c1"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
@@ -349,10 +391,10 @@ export const massimoTheme = {
       "mode:dropzone": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#c9c6c1"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
@@ -360,10 +402,10 @@ export const massimoTheme = {
       "variant:number": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#c9c6c1"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
@@ -371,6 +413,10 @@ export const massimoTheme = {
       "variant:destructive": {
         "backgroundColor": "var(--color-error-muted)",
         "color": "var(--color-on-error-muted)"
+      },
+      "variant:primary": {
+        "backgroundColor": "var(--color-text-primary)",
+        "color": "var(--color-background-body)"
       },
       "variant:secondary": {
         "backgroundColor": "transparent",
@@ -434,10 +480,10 @@ export const massimoTheme = {
       "base": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#d6d4d1"
+          "--color-text-secondary": "#d5d4d2"
         }
       },
       "size:sm": {
@@ -478,88 +524,92 @@ export const massimoTheme = {
       "variant:blue": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b0aba4"
+          "--color-text-secondary": "#adaba7"
         }
       },
       "variant:cyan": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bcb8b3"
+          "--color-text-secondary": "#bab8b5"
         }
       },
       "variant:green": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bcb8b3"
+          "--color-text-secondary": "#bab8b5"
         }
       },
       "variant:orange": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bcb8b3"
+          "--color-text-secondary": "#bab8b5"
         }
       },
       "variant:pink": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b0aba4"
+          "--color-text-secondary": "#adaba7"
         }
       },
       "variant:purple": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b0aba4"
+          "--color-text-secondary": "#adaba7"
         }
       },
       "variant:red": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b0aba4"
+          "--color-text-secondary": "#adaba7"
         }
       },
       "variant:teal": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bcb8b3"
+          "--color-text-secondary": "#bab8b5"
         }
       },
       "variant:yellow": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#4b463e"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bcb8b3"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
     "section": {
       "base": {
         "padding": "var(--spacing-3)"
+      },
+      "variant:ink": {
+        "backgroundColor": "var(--massimo-ink)",
+        "color": "var(--massimo-on-ink)"
       }
     },
     "top-nav-heading": {

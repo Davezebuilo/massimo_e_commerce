@@ -35,7 +35,7 @@ async function CollectionContent({params, searchParams}: Props) {
       <LayoutContent isScrollable={false} padding={6}>
         <VStack gap={8} paddingBlock={6}>
           <VStack gap={3}>
-            <Text type="label" color="secondary">COLLECTION</Text>
+            <Text type="supporting" color="secondary">Collection</Text>
             <Heading level={1} type="display-2">{collection.name}</Heading>
             <Text color="secondary">{collection.description}</Text>
           </VStack>

@@ -20,7 +20,7 @@ export function OrderDetail({order}: {order: Order}) {
     <Grid columns={{minWidth: 320, max: 2}} gap={10} align="start">
       <VStack gap={8}>
         <VStack gap={2}>
-          <Text type="label" color="secondary">PLACED {formatDate(order.createdAt).toUpperCase()}</Text>
+          <Text type="supporting" color="secondary">Placed {formatDate(order.createdAt)}</Text>
           <Heading level={1} type="display-2">Order {order.number}</Heading>
           <Text color="secondary">{statusLabels[order.status] ?? order.status}</Text>
         </VStack>

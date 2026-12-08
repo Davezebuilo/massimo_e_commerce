@@ -12,12 +12,11 @@ import {
 import {IconButton} from '@astryxdesign/core/IconButton';
 import {Icon} from '@astryxdesign/core/Icon';
 import {Section} from '@astryxdesign/core/Section';
-import {Stack} from '@astryxdesign/core/Stack';
+import {Stack, VStack} from '@astryxdesign/core/Stack';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Divider} from '@astryxdesign/core/Divider';
-import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {HeartIcon, ShoppingBagIcon, UserIcon} from '@heroicons/react/24/outline';
 import {site} from '@/config/site';
 import {footerColumns} from '@/config/nav';
@@ -62,14 +61,13 @@ function DepartmentMenu({department, categories}: {department: Department; categ
 }
 
 function Header({categories}: {categories: Props['categories']}) {
-  // Below AppShell's md breakpoint (768px) only the heading and end slots stay in the bar.
-  const isDesktop = useMediaQuery('(min-width: 768px)');
-  const wordmark = <TopNavHeading heading={site.wordmark} headingHref="/" />;
+  // Name on the left, section links centred, icons on the right. On phones TopNav moves the
+  // centred links into its menu drawer and keeps the name and icons in the bar.
   return (
     <TopNav
       label="Store navigation"
-      heading={isDesktop ? undefined : wordmark}
-      startContent={
+      heading={<TopNavHeading heading={site.wordmark} headingHref="/" />}
+      centerContent={
         <>
           <DepartmentMenu department="clothing" categories={categories.clothing} />
           <DepartmentMenu department="jewelry" categories={categories.jewelry} />
@@ -77,7 +75,6 @@ function Header({categories}: {categories: Props['categories']}) {
           <TopNavItem label="About" href="/pages/about" />
         </>
       }
-      centerContent={isDesktop ? wordmark : undefined}
       endContent={
         <>
           <IconButton label="Search" tooltip="Search" variant="ghost" href="/search" icon={<Icon icon="search" size="sm" />} />
@@ -110,9 +107,9 @@ function BagButton() {
 
 function AnnouncementBar({announcement}: {announcement: string}) {
   return (
-    <Section variant="muted" padding={1.5}>
+    <Section variant="ink" padding={2}>
       <Stack direction="horizontal" justify="center">
-        <Text type="supporting">{announcement}</Text>
+        <Text type="supporting" color="inherit">{announcement}</Text>
       </Stack>
     </Section>
   );
@@ -129,7 +126,7 @@ function Footer({currencies}: {currencies: Currency[]}) {
           </Stack>
           {footerColumns.map((col) => (
             <Stack key={col.title} gap={2}>
-              <Text type="label" color="secondary">{col.title.toUpperCase()}</Text>
+              <Text type="supporting" color="secondary">{col.title}</Text>
               {col.links.map((l) => (
                 <Link key={l.href} href={l.href} color="primary">{l.label}</Link>
               ))}
@@ -150,8 +147,11 @@ export function StoreShell({categories, announcement, currencies, children}: Pro
   return (
     <BagDrawerProvider>
       <AppShell height="auto" variant="surface" banner={announcement ? <AnnouncementBar announcement={announcement} /> : undefined} topNav={<Header categories={categories} />}>
-        {children}
-        <Footer currencies={currencies} />
+        {/* One child, so the shell's content area measures the page and footer together. */}
+        <VStack>
+          {children}
+          <Footer currencies={currencies} />
+        </VStack>
       </AppShell>
     </BagDrawerProvider>
   );

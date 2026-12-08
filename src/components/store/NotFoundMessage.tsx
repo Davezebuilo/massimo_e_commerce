@@ -9,7 +9,7 @@ export function NotFoundMessage() {
     <Layout height="auto" contentWidth={640}>
       <LayoutContent isScrollable={false} padding={6}>
         <VStack gap={5} paddingBlock={10}>
-          <Text type="label" color="secondary">404</Text>
+          <Text type="supporting" color="secondary">Page not found</Text>
           <Heading level={1} type="display-2">We couldn’t find that page</Heading>
           <Text color="secondary">It may have moved, or the piece may no longer be available.</Text>
           <HStack gap={2} wrap="wrap">

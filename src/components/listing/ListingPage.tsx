@@ -118,8 +118,8 @@ export async function ListingPage({department, category, searchParams}: Props) {
         <VStack gap={8} paddingBlock={6}>
           <VStack gap={3}>
             {category && (
-              <Text type="label" color="secondary">
-                {copy.title.toUpperCase()}
+              <Text type="supporting" color="secondary">
+                {copy.title}
               </Text>
             )}
             <Heading level={1} type="display-2">

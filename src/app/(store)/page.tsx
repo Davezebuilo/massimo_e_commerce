@@ -6,6 +6,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
 import {ClickableCard} from '@astryxdesign/core/ClickableCard';
 import {Section} from '@astryxdesign/core/Section';
+import {Link} from '@astryxdesign/core/Link';
 import {listProducts} from '@/lib/api/catalog';
 import type {Product} from '@/lib/types';
 import {ProductGrid} from '@/components/product/ProductGrid';
@@ -13,10 +14,10 @@ import {ProductImage} from '@/components/product/ProductImage';
 
 // Copy and images are placeholders until brand photography and campaign copy exist.
 
-function Eyebrow({children}: {children: string}) {
+function Eyebrow({children, isAccent}: {children: string; isAccent?: boolean}) {
   return (
-    <Text type="label" color="secondary">
-      {children.toUpperCase()}
+    <Text type="supporting" color={isAccent ? 'accent' : 'secondary'}>
+      {children}
     </Text>
   );
 }
@@ -25,13 +26,13 @@ function Hero() {
   return (
     <Grid columns={{minWidth: 320, max: 2}} gap={8} align="center">
       <VStack gap={5}>
-        <Eyebrow>The Holiday Edit</Eyebrow>
+        <Eyebrow isAccent>The Holiday Edit</Eyebrow>
         <Heading level={1} type="display-1" textWrap="balance">
           Pieces made to be kept
         </Heading>
-        <Text type="large" color="secondary" textWrap="pretty">
-          Considered clothing and fine jewelry in black, ivory and gold, finished by hand and made to last
-          past the season.
+        <Text type="large" weight="normal" color="secondary" textWrap="pretty">
+          Clothing and fine jewelry in black, ivory and gold, chosen to wear for years rather than a
+          season.
         </Text>
         <HStack gap={2} wrap="wrap">
           <Button label="Shop clothing" variant="primary" size="lg" href="/clothing" />
@@ -86,26 +87,28 @@ function ProductRow({eyebrow, title, href, products}: {eyebrow: string; title: s
   );
 }
 
+// The one dark band on the page: the theme's ink Section variant, ivory type, a gold eyebrow.
+
 function Editorial() {
   return (
-    <Section variant="muted" padding={0}>
+    <Section variant="ink" padding={0}>
       <Grid columns={{minWidth: 320, max: 2}} gap={0} align="center">
         <ProductImage
           src="/placeholder/editorial.svg"
-          alt="Jewelry being finished by hand in the studio"
+          alt="The Massimo studio"
           ratio={4 / 3}
           sizes="(min-width: 768px) 50vw, 100vw"
         />
         <VStack gap={4} padding={10}>
-          <Eyebrow>Our craft</Eyebrow>
-          <Heading level={2}>Finished by hand, in small runs</Heading>
-          <Text color="secondary" textWrap="pretty">
-            Every chain is polished and checked before it leaves the studio, and every garment is cut in limited
-            quantities, so what you buy stays rare.
+          <Text type="supporting" color="ink-accent">The studio</Text>
+          <Heading level={2} type="display-2" color="inherit">Fewer pieces, chosen with care</Heading>
+          <Text color="ink-secondary" textWrap="pretty">
+            We keep the collection small so every piece earns its place: linen and cotton for everyday dressing,
+            and chains, rings and hoops in 18k gold and sterling silver.
           </Text>
-          <HStack>
-            <Button label="About Massimo" href="/pages/about" />
-          </HStack>
+          <Link href="/pages/about" color="inherit" hasUnderline>
+            About Massimo
+          </Link>
         </VStack>
       </Grid>
     </Section>
@@ -113,7 +116,7 @@ function Editorial() {
 }
 
 const services = [
-  {title: 'Delivery worldwide', body: 'Nationwide across Nigeria and to over 40 countries.'},
+  {title: 'Delivery', body: 'Across Nigeria, with express shipping abroad.'},
   {title: 'Gift wrapping', body: 'Signature box and a handwritten note on request.'},
   {title: 'Easy returns', body: 'Return unworn pieces within 14 days of delivery.'},
 ];

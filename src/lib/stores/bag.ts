@@ -39,3 +39,5 @@ export function useBagItems(): {items: BagItem[]; isLoading: boolean} {
   });
   return {items, isLoading: resolved?.key !== key && lines.length > 0};
 }
+
+export const clearBag = () => store.set([]);

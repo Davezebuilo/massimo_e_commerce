@@ -70,3 +70,34 @@ export type OrderStatus =
   | 'delivered'
   | 'cancelled'
   | 'refunded';
+
+export type OrderItem = {
+  productId: string;
+  variantId: string;
+  name: string;
+  slug: string;
+  optionLabel: string;
+  image?: {url: string; alt: string};
+  unitPrice: number;
+  quantity: number;
+};
+
+export type Order = {
+  /** Unguessable id used in the confirmation URL. */
+  id: string;
+  /** Human-facing number, e.g. MSM-10001. */
+  number: string;
+  email: string;
+  phone: string;
+  currency: Currency;
+  items: OrderItem[];
+  subtotal: number;
+  shipping: number;
+  giftWrap: number;
+  total: number;
+  address: {fullName: string; line1: string; line2?: string; city: string; state?: string; postcode?: string; country: string};
+  shippingMethod: {id: string; label: string; window: string};
+  gift: {wrap: boolean; message?: string};
+  status: OrderStatus;
+  createdAt: string;
+};

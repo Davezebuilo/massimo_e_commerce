@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test src/**/*.test.mjs"
+    "test": "node --import tsx --test 'src/**/*.test.mjs'"
   },
   "dependencies": {
     "@astryxdesign/core": "0.7.20",
@@ -16,7 +16,8 @@
     "@stylexjs/stylex": "^0.19.2",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astryxdesign/cli": "0.7.20",

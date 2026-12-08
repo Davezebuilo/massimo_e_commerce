@@ -50,6 +50,10 @@ export type ProductFilters = {
   department?: Department;
   categorySlug?: string;
   tag?: string;
+  /** Explicit product list, e.g. a curated collection. */
+  productIds?: string[];
+  /** Free-text search; every word must match. */
+  query?: string;
   limit?: number;
   /** Option name → accepted values, e.g. {Size: ['S', 'M'], Finish: ['18k Gold']}. OR within, AND across. */
   options?: Record<string, string[]>;
@@ -57,6 +61,20 @@ export type ProductFilters = {
   sort?: SortOption;
   /** Currency that price sorting uses. */
   currency?: Currency;
+};
+
+/** The part of a listing that defines which products are in it (before option filters). */
+export type ProductScope = Pick<ProductFilters, 'department' | 'categorySlug' | 'tag' | 'productIds' | 'query'>;
+
+export type Collection = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+  /** Membership: a tag (automatic) or a hand-picked list. */
+  tag?: string;
+  productIds?: string[];
 };
 
 /** Filterable option values available in a listing, e.g. {Size: ['S', 'M'], Finish: [...]} */

@@ -12,23 +12,42 @@ import {departmentCopy} from '@/config/departments';
 import {listCategories, listFacets, listProducts} from '@/lib/api/catalog';
 import {CURRENCY_COOKIE, parseCurrency} from '@/lib/currency';
 import {filtersFromSearchParams} from '@/lib/filtering';
-import type {Category, Department} from '@/lib/types';
+import type {Category, Department, ProductScope} from '@/lib/types';
 import {ProductGrid} from '@/components/product/ProductGrid';
 import {ListingToolbar} from './ListingToolbar';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 type Props = {department: Department; category?: Category; searchParams: SearchParams};
 
-async function Results({department, category, searchParams}: Props) {
-  const scope = {department, categorySlug: category?.slug};
-  const [params, facets, jar] = await Promise.all([searchParams, listFacets(scope), cookies()]);
+type Params = Record<string, string | string[] | undefined>;
+
+/**
+ * Toolbar, filters and product grid for any scope (department, category, collection, search).
+ * Reads the currency cookie, so render it inside Suspense.
+ */
+export async function ListingResults({
+  scope,
+  params,
+  clearHref,
+  preserved,
+  empty,
+}: {
+  scope: ProductScope;
+  params: Params;
+  clearHref: string;
+  preserved?: Record<string, string>;
+  /** Shown when the scope itself has no products (as opposed to filters hiding them). */
+  empty?: React.ReactNode;
+}) {
+  const [facets, jar] = await Promise.all([listFacets(scope), cookies()]);
   const filters = filtersFromSearchParams(params, facets);
-  const products = await listProducts({
-    ...scope,
-    ...filters,
-    currency: parseCurrency(jar.get(CURRENCY_COOKIE)?.value),
-  });
-  const base = category ? `/${department}/${category.slug}` : `/${department}`;
+  const products = await listProducts({...scope, ...filters, currency: parseCurrency(jar.get(CURRENCY_COOKIE)?.value)});
+  const hasFilters = Object.keys(filters.options ?? {}).length > 0 || !!filters.inStockOnly;
+  const emptyScope = empty ?? (
+    <EmptyState title="Nothing here yet" description="New pieces arrive often. Browse the full collection meanwhile." actions={<Button label="Shop all" href="/" />} />
+  );
+  // Nothing in scope at all: no toolbar, just the empty state.
+  if (products.length === 0 && !hasFilters) return emptyScope;
 
   return (
     <VStack gap={6}>
@@ -36,6 +55,7 @@ async function Results({department, category, searchParams}: Props) {
         facets={facets}
         filters={{options: filters.options ?? {}, inStockOnly: !!filters.inStockOnly, sort: filters.sort ?? 'featured'}}
         resultCount={products.length}
+        preserved={preserved}
       />
       {products.length ? (
         <ProductGrid products={products} />
@@ -43,14 +63,20 @@ async function Results({department, category, searchParams}: Props) {
         <EmptyState
           title="Nothing matches these filters"
           description="Try removing a filter to see more pieces."
-          actions={<Button label="Clear filters" href={base} />}
+          actions={<Button label="Clear filters" href={clearHref} />}
         />
       )}
     </VStack>
   );
 }
 
-function ResultsSkeleton() {
+async function Results({department, category, searchParams}: Props) {
+  const params = await searchParams;
+  const base = category ? `/${department}/${category.slug}` : `/${department}`;
+  return <ListingResults scope={{department, categorySlug: category?.slug}} params={params} clearHref={base} />;
+}
+
+export function ResultsSkeleton() {
   return (
     <VStack gap={6}>
       <Skeleton height={32} width={200} />

@@ -51,3 +51,19 @@ test('search params are validated against facets', () => {
   const f = filtersFromSearchParams({finish: ['18k Gold', '<script>'], size: '9', instock: '1', sort: 'bogus'}, facets);
   assert.deepEqual(f, {options: {Finish: ['18k Gold']}, inStockOnly: true, sort: 'featured'});
 });
+
+import {matchesQuery, queryWords} from './filtering.ts';
+
+test('search matches every word by prefix across fields', () => {
+  const product = {
+    name: 'Oval Signet Ring', description: 'A softly domed signet.', department: 'jewelry', tags: ['bestseller'],
+    options: [{name: 'Finish', values: ['18k Gold', 'Sterling Silver']}],
+  };
+  const match = (q) => matchesQuery(product, 'Rings', queryWords(q));
+  assert.equal(match('gold ring'), true);
+  assert.equal(match('SIGNET'), true);
+  assert.equal(match('jewel'), true);
+  assert.equal(match('gold dress'), false);
+  assert.equal(match('   '), false);
+  assert.deepEqual(queryWords('Gold, rings!'), ['gold', 'rings']);
+});

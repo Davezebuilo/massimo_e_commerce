@@ -21,10 +21,16 @@ const sortLabels: Record<SortOption, string> = {
 };
 
 type Filters = {options: Record<string, string[]>; inStockOnly: boolean; sort: SortOption};
-type Props = {facets: Facets; filters: Filters; resultCount: number};
+type Props = {
+  facets: Facets;
+  filters: Filters;
+  resultCount: number;
+  /** Params the toolbar doesn't own but must keep, e.g. the search query. */
+  preserved?: Record<string, string>;
+};
 
-function toQuery({options, inStockOnly, sort}: Filters): string {
-  const params = new URLSearchParams();
+function toQuery({options, inStockOnly, sort}: Filters, preserved: Record<string, string> = {}): string {
+  const params = new URLSearchParams(preserved);
   for (const [name, values] of Object.entries(options)) values.forEach((v) => params.append(name.toLowerCase(), v));
   if (inStockOnly) params.set('instock', '1');
   if (sort !== 'featured') params.set('sort', sort);
@@ -32,7 +38,7 @@ function toQuery({options, inStockOnly, sort}: Filters): string {
   return query ? `?${query}` : '';
 }
 
-export function ListingToolbar({facets, filters, resultCount}: Props) {
+export function ListingToolbar({facets, filters, resultCount, preserved}: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -40,7 +46,7 @@ export function ListingToolbar({facets, filters, resultCount}: Props) {
 
   // The URL is the filter state, so results are shareable and the server renders them.
   const apply = (next: Filters) =>
-    startTransition(() => router.replace(`${pathname}${toQuery(next)}`, {scroll: false}));
+    startTransition(() => router.replace(`${pathname}${toQuery(next, preserved)}`, {scroll: false}));
 
   const activeCount = Object.values(filters.options).flat().length + (filters.inStockOnly ? 1 : 0);
   const facetNames = Object.keys(facets);

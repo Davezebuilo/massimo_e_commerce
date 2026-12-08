@@ -59,3 +59,30 @@ export function filtersFromSearchParams(params: SearchParams, facets: Facets): P
   const sort = sortOptions.find((s) => s === sortParam) as SortOption | undefined;
   return {options, inStockOnly: list(params.instock)[0] === '1', sort: sort ?? 'featured'};
 }
+
+/** Lower-cased words of a search query; ignores punctuation and very long input. */
+export function queryWords(query: string): string[] {
+  return query
+    .slice(0, 100)
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+/** Every query word must appear somewhere in the product's text, its category or its option values. */
+export function matchesQuery(product: Product, categoryName: string, words: string[]): boolean {
+  if (words.length === 0) return false;
+  const haystack = [
+    product.name,
+    product.description,
+    product.department,
+    categoryName,
+    ...product.tags,
+    ...product.options.flatMap((o) => o.values),
+  ]
+    .join(' ')
+    .toLowerCase();
+  // Prefix match per word ("neck" finds "necklaces", "ring" finds "rings").
+  const tokens = haystack.split(/[^\p{L}\p{N}]+/u);
+  return words.every((w) => tokens.some((t) => t.startsWith(w)));
+}

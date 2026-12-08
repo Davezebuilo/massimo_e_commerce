@@ -10,6 +10,11 @@ export const swatches: Record<string, Swatch> = {
   Black: {kind: 'flat', color: '#1b1a19'},
   Oat: {kind: 'flat', color: '#d8ccb6'},
   White: {kind: 'flat', color: '#ffffff'},
+  Burgundy: {kind: 'flat', color: '#5a1a24'},
+  Champagne: {kind: 'flat', color: '#d9c39a'},
+  Camel: {kind: 'flat', color: '#b08458'},
+  Emerald: {kind: 'flat', color: '#1f5a43'},
+  Taupe: {kind: 'flat', color: '#a89b8c'},
 };
 
 /** Options that get chips instead of text buttons. */

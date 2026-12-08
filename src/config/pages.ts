@@ -19,7 +19,7 @@ export const contentPages: ContentPage[] = [
     intro: 'Clothing and fine jewelry from a small studio in Lagos.',
     sections: [
       {heading: 'How we work', paragraphs: ['We keep the collection small and add pieces slowly, so each one earns its place in a wardrobe.']},
-      {heading: 'Materials', paragraphs: ['Jewelry comes in 18k gold and sterling silver finishes. Clothing is cut from washed linen, cotton poplin and fine merino, chosen for how they wear over time.']},
+      {heading: 'Materials', paragraphs: ['Each piece lists its materials and finish on its page. We choose fabrics, metals and stones for how they wear over time, not for a single season.']},
       {heading: 'Made to be kept', paragraphs: ['We design fewer pieces, better. If something needs care or repair, write to us and we will help.']},
     ],
   },

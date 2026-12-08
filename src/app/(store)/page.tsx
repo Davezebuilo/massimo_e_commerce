@@ -41,8 +41,7 @@ function Hero() {
           Pieces made to be kept
         </Heading>
         <Text type="large" weight="normal" color="secondary" textWrap="pretty">
-          Clothing and fine jewelry in black, ivory and gold, chosen to wear for years rather than a
-          season.
+          Clothing and fine jewelry chosen to wear for years, not a season.
         </Text>
         <HStack gap={2} wrap="wrap">
           <Button label="Shop clothing" variant="primary" size="lg" href="/clothing" />
@@ -55,8 +54,8 @@ function Hero() {
 }
 
 const departments = [
-  {href: '/clothing', label: 'Clothing', image: '/images/dept-clothing.jpg', note: 'Dresses, shirting and tailoring'},
-  {href: '/jewelry', label: 'Jewelry', image: '/images/dept-jewelry.jpg', note: 'Chains, rings, hoops and bracelets'},
+  {href: '/clothing', label: 'Clothing', image: '/images/dept-clothing.jpg', note: 'Dresses, tailoring, knitwear and outerwear'},
+  {href: '/jewelry', label: 'Jewelry', image: '/images/dept-jewelry.jpg', note: 'Necklaces, rings, earrings and bracelets'},
 ];
 
 function Departments() {
@@ -108,8 +107,8 @@ function Editorial() {
           <Text type="supporting" color="ink-accent">The studio</Text>
           <Heading level={2} type="display-2" color="inherit">Fewer pieces, chosen with care</Heading>
           <Text color="ink-secondary" textWrap="pretty">
-            We keep the collection small so every piece earns its place: linen and cotton for everyday dressing,
-            and chains, rings and hoops in 18k gold and sterling silver.
+            Every piece earns its place: clothes cut to be worn often and for years, and jewelry you reach
+            for every day or keep for the evenings that matter.
           </Text>
           <Link href="/pages/about" color="inherit" hasUnderline>
             About Massimo
@@ -141,8 +140,8 @@ function Services() {
 
 export default async function Home() {
   const [newIn, bestsellers] = await Promise.all([
-    listProducts({tag: 'new', limit: 4}),
-    listProducts({tag: 'bestseller', department: 'jewelry', limit: 4}),
+    listProducts({tag: 'new', limit: 8}),
+    listProducts({tag: 'bestseller', department: 'jewelry', limit: 8}),
   ]);
   return (
     <Layout height="auto" contentWidth={1280}>

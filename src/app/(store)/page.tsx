@@ -133,7 +133,7 @@ function Services() {
     <Grid columns={{minWidth: 220, max: 3}} gap={6}>
       {services.map((s) => (
         <VStack key={s.figure} gap={4}>
-          <Card variant="ink" padding={4}>
+          <Card variant="muted" padding={4}>
             <HairlineFigure name={s.figure} label={s.label} />
           </Card>
           <VStack gap={1}>

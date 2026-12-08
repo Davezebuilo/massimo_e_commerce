@@ -601,11 +601,6 @@ export const massimoTheme = {
         "@dark": {
           "--color-text-secondary": "#c8c6c4"
         }
-      },
-      "variant:ink": {
-        "backgroundColor": "var(--massimo-ink)",
-        "color": "var(--massimo-on-ink)",
-        "borderColor": "var(--massimo-ink)"
       }
     },
     "section": {

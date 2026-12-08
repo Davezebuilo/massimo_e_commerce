@@ -50,14 +50,14 @@
 }
 
 /*
- * Hairline figures in the services row, each in an ink box like the studio band: drawn in gold on ink.
- * The figure's four stroke weights become four golds, brightest for its one highlight.
+ * Hairline figures in the services row, each on a light grey card: ink lines, quieter greys for the
+ * inner detail, and the gold accent kept for the figure's one highlight.
  */
 .massimo-hairline {
   margin: 0;
-  --hairline-plate: var(--massimo-ink);
-  --hairline-hi: var(--massimo-gold-light);
-  --hairline-edge: var(--massimo-gold);
-  --hairline-mid: var(--massimo-gold-shade);
-  --hairline-lo: color-mix(in oklab, var(--massimo-gold-shade) 55%, var(--massimo-ink));
+  --hairline-plate: var(--color-background-muted);
+  --hairline-hi: var(--color-accent);
+  --hairline-edge: var(--color-text-primary);
+  --hairline-mid: var(--color-text-secondary);
+  --hairline-lo: color-mix(in oklab, var(--color-text-secondary) 45%, var(--color-background-muted));
 }

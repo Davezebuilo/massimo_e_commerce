@@ -23,6 +23,9 @@ import {site} from '@/config/site';
 import {announcement, footerColumns} from '@/config/nav';
 import type {Category, Department} from '@/lib/types';
 import {CurrencySelector} from './CurrencySelector';
+import {Button} from '@astryxdesign/core/Button';
+import {useBag} from '@/lib/stores/bag';
+import {bagCount} from '@/lib/bag';
 
 type Props = {
   categories: Record<Department, Category[]>;
@@ -75,11 +78,27 @@ function Header({categories}: {categories: Props['categories']}) {
           <IconButton label="Search" tooltip="Search" variant="ghost" href="/search" icon={<Icon icon="search" size="sm" />} />
           <IconButton label="Account" tooltip="Account" variant="ghost" href="/account" icon={<Icon icon={UserIcon} size="sm" />} />
           <IconButton label="Wishlist" tooltip="Wishlist" variant="ghost" href="/wishlist" icon={<Icon icon={HeartIcon} size="sm" />} />
-          {/* shortcut: links to /cart; becomes the cart drawer trigger with a count once cart state exists. */}
-          <IconButton label="Bag" tooltip="Bag" variant="ghost" href="/cart" icon={<Icon icon={ShoppingBagIcon} size="sm" />} />
+          <BagButton />
         </>
       }
     />
+  );
+}
+
+function BagButton() {
+  const count = bagCount(useBag());
+  // shortcut: links to /cart; becomes the cart drawer trigger when the drawer is built.
+  return count > 0 ? (
+    // Icon-only buttons drop endContent, so the count is the visible label; aria-label gives it meaning.
+    <Button
+      label={String(count)}
+      aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
+      variant="ghost"
+      href="/cart"
+      icon={<Icon icon={ShoppingBagIcon} size="sm" />}
+    />
+  ) : (
+    <IconButton label="Bag" tooltip="Bag" variant="ghost" href="/cart" icon={<Icon icon={ShoppingBagIcon} size="sm" />} />
   );
 }
 

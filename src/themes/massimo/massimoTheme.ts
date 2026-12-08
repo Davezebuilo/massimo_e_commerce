@@ -53,6 +53,10 @@ export const massimoTheme = defineTheme({
     section: {
       'variant:ink': {backgroundColor: 'var(--massimo-ink)', color: 'var(--massimo-on-ink)'},
     },
+    // Full-width slides (the hero slideshow): the scroller fills the carousel instead of sizing to its items.
+    'carousel-scroller': {
+      base: {flexGrow: '1', minWidth: '0', width: '100%'},
+    },
     'top-nav-heading': {
       base: {fontFamily: 'var(--font-family-heading)', letterSpacing: '0.18em'},
     },

@@ -6,7 +6,11 @@ the pin it came from. Replace them with owned photography before any commercial 
 
 | File | Used for | Source |
 | --- | --- | --- |
-| `hero.jpg` | Home hero, New arrivals collection | https://www.pinterest.com/pin/1056516393842629523/ |
+| `hero.jpg` | Home hero slide 1, New arrivals collection | https://www.pinterest.com/pin/1056516393842629523/ |
+| `hero-2.jpg` | Home hero slide 2 | https://www.pinterest.com/pin/1048564725795436437/ |
+| `hero-3.jpg` | Home hero slide 3 | https://www.pinterest.com/pin/1149895717398184595/ |
+| `hero-4.jpg` | Home hero slide 4 | https://www.pinterest.com/pin/837599230717931824/ |
+| `hero-5.jpg` | Home hero slide 5 | https://www.pinterest.com/pin/343962490312070792/ |
 | `dept-clothing.jpg` | Clothing tile | https://www.pinterest.com/pin/1150669773574196980/ |
 | `dept-jewelry.jpg` | Jewelry tile, Bestsellers collection | https://www.pinterest.com/pin/1101763496324746137/ |
 | `editorial.jpg` | Studio band, sign-in pages, Holiday Edit | https://www.pinterest.com/pin/585116176634110255/ |

@@ -612,6 +612,13 @@ export const massimoTheme = {
         "color": "var(--massimo-on-ink)"
       }
     },
+    "carousel-scroller": {
+      "base": {
+        "flexGrow": "1",
+        "minWidth": "0",
+        "width": "100%"
+      }
+    },
     "top-nav-heading": {
       "base": {
         "fontFamily": "var(--font-family-heading)",

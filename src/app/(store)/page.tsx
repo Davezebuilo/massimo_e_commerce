@@ -11,6 +11,7 @@ import {listProducts} from '@/lib/api/catalog';
 import type {Product} from '@/lib/types';
 import {ProductGrid} from '@/components/product/ProductGrid';
 import {ProductImage} from '@/components/product/ProductImage';
+import {HeroCarousel, type HeroSlide} from '@/components/home/HeroCarousel';
 
 // Copy and images are placeholders until brand photography and campaign copy exist.
 
@@ -21,6 +22,15 @@ function Eyebrow({children, isAccent}: {children: string; isAccent?: boolean}) {
     </Text>
   );
 }
+
+// Campaign images for the hero slideshow (at most five).
+const heroSlides: HeroSlide[] = [
+  {src: '/images/hero.jpg', alt: 'Model with a hand across her face, wearing layered gold necklaces and bracelets'},
+  {src: '/images/hero-2.jpg', alt: 'Close portrait with stacked gold chains and pendants'},
+  {src: '/images/hero-3.jpg', alt: 'Model in a cream linen shirt and shorts in soft window light'},
+  {src: '/images/hero-4.jpg', alt: 'Back of a model with gold rings on both hands'},
+  {src: '/images/hero-5.jpg', alt: 'Model leaning on a stone pillar beside clay vases, wearing gold jewelry'},
+];
 
 function Hero() {
   return (
@@ -39,12 +49,7 @@ function Hero() {
           <Button label="Shop jewelry" size="lg" href="/jewelry" />
         </HStack>
       </VStack>
-      <ProductImage
-        src="/images/hero.jpg"
-        alt="Model wearing the linen column dress and herringbone chain"
-        sizes="(min-width: 768px) 50vw, 100vw"
-        isPriority
-      />
+      <HeroCarousel slides={heroSlides} />
     </Grid>
   );
 }

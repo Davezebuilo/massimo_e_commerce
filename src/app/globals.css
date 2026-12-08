@@ -1,2 +1,12 @@
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
+
+/* Hero slideshow: each Carousel slide wrapper (role=group, no theme key) is exactly one frame wide. */
+.massimo-hero-carousel .astryx-carousel-scroller > [role='group'] {
+  flex: 0 0 100%;
+}
+/* The dots repeat the arrows on the image, so hide Pagination's own prev/next in the hero only. */
+.massimo-hero-dots button[aria-label='Go to previous page'],
+.massimo-hero-dots button[aria-label='Go to next page'] {
+  display: none;
+}

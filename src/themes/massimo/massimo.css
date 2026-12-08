@@ -1561,6 +1561,12 @@
     color: var(--massimo-on-ink);
   }
 
+  .astryx-carousel-scroller {
+    flex-grow: 1;
+    min-width: 0;
+    width: 100%;
+  }
+
   .astryx-top-nav-heading {
     font-family: var(--font-family-heading);
     letter-spacing: 0.18em;

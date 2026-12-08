@@ -12,6 +12,7 @@ import type {Product} from '@/lib/types';
 import {ProductGrid} from '@/components/product/ProductGrid';
 import {ProductImage} from '@/components/product/ProductImage';
 import {HeroCarousel, type HeroSlide} from '@/components/home/HeroCarousel';
+import {HairlineFigure} from '@/components/home/HairlineFigure';
 
 // Copy and images are placeholders until brand photography and campaign copy exist.
 
@@ -119,19 +120,23 @@ function Editorial() {
   );
 }
 
+// Each service has a Hairline line figure (public/hairline) that answers the pointer.
 const services = [
-  {title: 'Delivery', body: 'Across Nigeria, with express shipping abroad.'},
-  {title: 'Gift wrapping', body: 'Signature box and a handwritten note on request.'},
-  {title: 'Easy returns', body: 'Return unworn pieces within 14 days of delivery.'},
+  {figure: 'route', title: 'Delivery', body: 'Across Nigeria, with express shipping abroad.', label: 'A rider carrying a parcel along a path to a front door'},
+  {figure: 'unwrap', title: 'Gift wrapping', body: 'Signature box and a handwritten note on request.', label: 'A gift box tied with a ribbon and bow'},
+  {figure: 'lane', title: 'Easy returns', body: 'Return unworn pieces within 14 days of delivery.', label: 'An open box with a folded shirt on a lane of fourteen days'},
 ];
 
 function Services() {
   return (
     <Grid columns={{minWidth: 220, max: 3}} gap={6}>
       {services.map((s) => (
-        <VStack key={s.title} gap={1}>
-          <Text weight="medium">{s.title}</Text>
-          <Text color="secondary">{s.body}</Text>
+        <VStack key={s.figure} gap={4}>
+          <HairlineFigure name={s.figure} label={s.label} />
+          <VStack gap={1}>
+            <Text weight="medium">{s.title}</Text>
+            <Text color="secondary">{s.body}</Text>
+          </VStack>
         </VStack>
       ))}
     </Grid>

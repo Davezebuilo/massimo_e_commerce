@@ -48,3 +48,10 @@
   .massimo-nav-icon .astryx-icon { transition: color 180ms ease; transform: none !important; }
   .massimo-nav-pop { animation: none; }
 }
+
+/* Hairline figures in the services row: drawn on the page's white, with the gold accent as the one bright stroke. */
+.massimo-hairline {
+  margin: 0;
+  --hairline-plate: var(--color-background-body);
+  --hairline-hi: var(--color-accent);
+}

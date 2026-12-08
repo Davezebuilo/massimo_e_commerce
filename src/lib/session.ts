@@ -1,29 +1,31 @@
 import {cookies} from 'next/headers';
-import {redirect} from 'next/navigation';
+import {notFound, redirect} from 'next/navigation';
 import {connection} from 'next/server';
 import {randomUUID} from 'node:crypto';
 import type {Customer} from '@/lib/types';
 import {hashPassword, newToken, tokenDigest} from '@/lib/password';
-import {DEMO_CUSTOMER, findUserByEmail, sessions, users} from '@/lib/api/_mock/users';
+import {SEED_ACCOUNTS, findUserByEmail, sessions, users} from '@/lib/api/_mock/users';
 
 export const SESSION_COOKIE = 'massimo_session';
 const SESSION_DAYS = 30;
 
 let seeded: Promise<void> | undefined;
-/** Creates the demo customer once per server process. */
+/** Creates the seed customer, owner and staff accounts once per server process. */
 export function ensureSeeded() {
   return (seeded ??= (async () => {
-    if (findUserByEmail(DEMO_CUSTOMER.email)) return;
-    const id = randomUUID();
-    users.set(id, {
-      id,
-      email: DEMO_CUSTOMER.email,
-      name: DEMO_CUSTOMER.name,
-      role: 'customer',
-      createdAt: new Date().toISOString(),
-      passwordHash: await hashPassword(DEMO_CUSTOMER.password),
-      addresses: [],
-    });
+    for (const account of SEED_ACCOUNTS) {
+      if (findUserByEmail(account.email)) continue;
+      const id = randomUUID();
+      users.set(id, {
+        id,
+        email: account.email,
+        name: account.name,
+        role: account.role,
+        createdAt: new Date().toISOString(),
+        passwordHash: await hashPassword(account.password),
+        addresses: [],
+      });
+    }
   })());
 }
 
@@ -65,4 +67,23 @@ export async function requireCustomer(next: string): Promise<Customer> {
   const customer = await getCustomer();
   if (!customer) redirect(`/login?next=${encodeURIComponent(next)}`);
   return customer;
+}
+
+export type StaffRole = 'staff' | 'owner';
+
+/**
+ * Admin pages: signed-out visitors go to sign in; signed-in customers get a 404 so the
+ * admin area doesn't reveal itself. Pass ['owner'] for owner-only pages.
+ */
+export async function requireStaff(next: string, roles: StaffRole[] = ['staff', 'owner']): Promise<Customer & {role: StaffRole}> {
+  const customer = await getCustomer();
+  if (!customer) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (!roles.includes(customer.role as StaffRole)) notFound();
+  return customer as Customer & {role: StaffRole};
+}
+
+/** Admin server actions: the same check, returning null instead of redirecting. Every action must call it. */
+export async function staffForAction(roles: StaffRole[] = ['staff', 'owner']): Promise<(Customer & {role: StaffRole}) | null> {
+  const customer = await getCustomer();
+  return customer && roles.includes(customer.role as StaffRole) ? (customer as Customer & {role: StaffRole}) : null;
 }

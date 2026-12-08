@@ -65,7 +65,8 @@ async function Confirmation({params}: Pick<Props, 'params'>) {
           <Text color="secondary">Create an account to track this order and check out faster.</Text>
           <HStack gap={2} wrap="wrap">
             <Button label="Create account" variant="primary" href="/signup" />
-            <Button label="Continue shopping" href="/" />
+            <Button label="Track this order" href={`/orders/${order.id}`} />
+            <Button label="Continue shopping" variant="ghost" href="/" />
           </HStack>
         </VStack>
       </VStack>

@@ -37,3 +37,13 @@ test('rejects unknown products and malformed input', async () => {
   assert.equal((await placeOrder({hello: 'world'})).ok, false);
   assert.equal(await getOrder('../../etc/passwd'), null);
 });
+
+import {findOrderByNumber} from './orders.ts';
+
+test('guest lookup needs both number and email', async () => {
+  const result = await placeOrder(base);
+  const order = await getOrder(result.orderId);
+  assert.equal((await findOrderByNumber(order.number.toLowerCase(), 'TEST.BUYER@example.com'))?.id, order.id);
+  assert.equal(await findOrderByNumber(order.number, 'someone.else@example.com'), null);
+  assert.deepEqual(order.events.map((e) => e.status), ['pending_payment']);
+});

@@ -5,6 +5,7 @@ import {checkoutSchema, fieldErrors, orderTotals, shippingOptions} from '@/lib/c
 import type {Order} from '@/lib/types';
 import {resolveBag} from './bag';
 import {nextOrderNumber, orders} from './_mock/orders';
+import {getCustomer} from '@/lib/session';
 
 export type PlaceOrderResult =
   | {ok: true; orderId: string}
@@ -31,6 +32,8 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   if (!option) return {ok: false, message: 'That delivery option isn’t available for this address.', fields: {shippingOptionId: 'Choose a delivery option.'}};
 
   const totals = orderTotals(subtotal, option, gift.wrap, currency);
+  const customer = await getCustomer().catch(() => null); // no request scope in unit tests
+  const createdAt = new Date().toISOString();
   const order: Order = {
     id: randomUUID(),
     number: nextOrderNumber(),
@@ -52,7 +55,9 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
     shippingMethod: {id: option.id, label: option.label, window: option.window},
     gift: {wrap: gift.wrap, message: gift.message || undefined},
     status: 'pending_payment',
-    createdAt: new Date().toISOString(),
+    events: [{status: 'pending_payment', at: createdAt}],
+    customerId: customer?.id,
+    createdAt,
   };
   orders.set(order.id, order);
   return {ok: true, orderId: order.id};

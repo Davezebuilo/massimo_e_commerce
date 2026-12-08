@@ -99,5 +99,34 @@ export type Order = {
   shippingMethod: {id: string; label: string; window: string};
   gift: {wrap: boolean; message?: string};
   status: OrderStatus;
+  /** Status history, oldest first; drives the tracking timeline. */
+  events: OrderEvent[];
+  tracking?: {carrier: string; number: string; url?: string};
+  /** Set when a signed-in customer placed the order. Guest orders are found by number + email. */
+  customerId?: string;
   createdAt: string;
 };
+
+export type Customer = {
+  id: string;
+  email: string;
+  name: string;
+  phone?: string;
+  role: 'customer' | 'staff' | 'owner';
+  createdAt: string;
+};
+
+export type SavedAddress = {
+  id: string;
+  fullName: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state?: string;
+  postcode?: string;
+  country: string;
+  phone?: string;
+  isDefault: boolean;
+};
+
+export type OrderEvent = {status: OrderStatus; at: string; note?: string};

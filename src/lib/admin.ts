@@ -79,3 +79,18 @@ export function roleChangeError(
   if (target.role === 'owner' && next !== 'owner' && ownerCount <= 1) return 'The store needs at least one owner.';
   return null;
 }
+
+/**
+ * Moves an item one place up (-1) or down (+1) among the items in the same group, leaving
+ * other groups where they are, e.g. reorder clothing categories without touching jewelry ones.
+ */
+export function moveWithinGroup<T>(list: T[], index: number, direction: -1 | 1, sameGroup: (a: T, b: T) => boolean): T[] {
+  const item = list[index];
+  if (!item) return list;
+  let j = index + direction;
+  while (j >= 0 && j < list.length && !sameGroup(list[j], item)) j += direction;
+  if (j < 0 || j >= list.length) return list;
+  const next = [...list];
+  [next[index], next[j]] = [next[j], next[index]];
+  return next;
+}

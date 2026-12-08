@@ -45,3 +45,14 @@ test('role changes need an owner, never touch yourself, and keep one owner', () 
   assert.match(roleChangeError(owner, {id: 'o2', role: 'owner'}, 'staff', 1), /at least one owner/);
   assert.equal(roleChangeError(owner, {id: 'o2', role: 'owner'}, 'staff', 2), null);
 });
+
+import {moveWithinGroup} from './admin.ts';
+
+test('moving a category skips other departments and stops at the edges', () => {
+  const list = [{id: 'c1', d: 'c'}, {id: 'j1', d: 'j'}, {id: 'c2', d: 'c'}, {id: 'j2', d: 'j'}];
+  const same = (a, b) => a.d === b.d;
+  const ids = (l) => l.map((x) => x.id).join(',');
+  assert.equal(ids(moveWithinGroup(list, 2, -1, same)), 'c2,j1,c1,j2');
+  assert.equal(ids(moveWithinGroup(list, 0, -1, same)), 'c1,j1,c2,j2');
+  assert.equal(ids(moveWithinGroup(list, 3, 1, same)), 'c1,j1,c2,j2');
+});

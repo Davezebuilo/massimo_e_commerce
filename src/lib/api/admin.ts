@@ -43,3 +43,40 @@ export async function adminListTeam(): Promise<Customer[]> {
     .map((u) => ({id: u.id, email: u.email, name: u.name, role: u.role, createdAt: u.createdAt}))
     .sort((a, b) => (a.role === b.role ? a.name.localeCompare(b.name) : a.role === 'owner' ? -1 : 1));
 }
+
+import {collections} from './_mock/catalog';
+import type {Collection} from '@/lib/types';
+
+export async function adminListCollections(): Promise<Collection[]> {
+  return collections;
+}
+
+export async function adminGetCollection(id: string): Promise<Collection | null> {
+  return collections.find((c) => c.id === id) ?? null;
+}
+
+import type {Currency} from '@/config/site';
+import type {SavedAddress} from '@/lib/types';
+
+export type CustomerSummary = Customer & {orderCount: number; spent: Partial<Record<Currency, number>>; lastOrderAt?: string};
+
+/** Customer accounts with order totals (cancelled and refunded orders excluded from spend). */
+export async function adminListCustomers(): Promise<CustomerSummary[]> {
+  const allOrders = await adminListOrders();
+  return [...users.values()]
+    .filter((u) => u.role === 'customer')
+    .map((u) => {
+      const own = allOrders.filter((o) => o.customerId === u.id);
+      const spent: Partial<Record<Currency, number>> = {};
+      for (const o of own) if (o.status !== 'cancelled' && o.status !== 'refunded') spent[o.currency] = (spent[o.currency] ?? 0) + o.total;
+      return {id: u.id, email: u.email, name: u.name, phone: u.phone, role: u.role, createdAt: u.createdAt, orderCount: own.length, spent, lastOrderAt: own[0]?.createdAt};
+    })
+    .sort((a, b) => (b.lastOrderAt ?? b.createdAt).localeCompare(a.lastOrderAt ?? a.createdAt));
+}
+
+export async function adminGetCustomer(id: string): Promise<{customer: CustomerSummary; addresses: SavedAddress[]; orders: Order[]} | null> {
+  const customer = (await adminListCustomers()).find((c) => c.id === id);
+  if (!customer) return null;
+  const allOrders = await adminListOrders();
+  return {customer, addresses: users.get(id)?.addresses ?? [], orders: allOrders.filter((o) => o.customerId === id)};
+}

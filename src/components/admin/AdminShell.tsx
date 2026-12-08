@@ -10,6 +10,9 @@ import {Button} from '@astryxdesign/core/Button';
 import {
   HomeIcon,
   CubeIcon,
+  ArchiveBoxIcon,
+  RectangleStackIcon,
+  UsersIcon,
   ShoppingBagIcon,
   ArrowTopRightOnSquareIcon,
   Cog6ToothIcon,
@@ -22,14 +25,18 @@ type Props = {name: string; role: 'staff' | 'owner'; children: React.ReactNode};
 const items = [
   {href: '/admin', label: 'Overview', icon: HomeIcon},
   {href: '/admin/products', label: 'Products', icon: CubeIcon},
+  {href: '/admin/inventory', label: 'Inventory', icon: ArchiveBoxIcon},
+  {href: '/admin/categories', label: 'Categories', icon: RectangleStackIcon},
   {href: '/admin/orders', label: 'Orders', icon: ShoppingBagIcon},
+  {href: '/admin/customers', label: 'Customers', icon: UsersIcon},
 ];
 
 export function AdminShell({name, role, children}: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const [isSigningOut, startSignOut] = useTransition();
-  const isSelected = (href: string) => (href === '/admin' ? pathname === href : pathname.startsWith(href));
+  const isSelected = (href: string) =>
+    href === '/admin' ? pathname === href : pathname.startsWith(href) || (href === '/admin/categories' && pathname.startsWith('/admin/collections'));
 
   return (
     <AppShell

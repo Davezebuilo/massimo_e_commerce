@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {revalidatePath} from 'next/cache';
+import {z} from 'zod';
 import {staffForAction} from '@/lib/session';
 import {comboKey, productInputSchema} from '@/lib/productAdmin';
 import {fieldErrors} from '@/lib/checkout';
@@ -65,4 +66,18 @@ export async function listProjectImages(): Promise<string[]> {
   const dir = path.join(process.cwd(), 'public', 'placeholder');
   const files = await readdir(dir).catch(() => []);
   return files.filter((f) => /\.(svg|jpe?g|png|webp)$/i.test(f)).map((f) => `/placeholder/${f}`);
+}
+
+const stockSchema = z.object({variantId: z.string().max(100), stock: z.number().int().min(0).max(100_000)});
+
+/** Inline stock edit from the Inventory page. */
+export async function setVariantStock(input: unknown): Promise<{ok: true} | {ok: false; message: string}> {
+  if (!(await staffForAction())) return {ok: false, message: 'Your session has ended. Sign in again.'};
+  const parsed = stockSchema.safeParse(input);
+  if (!parsed.success) return {ok: false, message: 'Stock must be a whole number of 0 or more.'};
+  const variant = products.flatMap((p) => p.variants).find((v) => v.id === parsed.data.variantId);
+  if (!variant) return {ok: false, message: 'That version no longer exists.'};
+  variant.stock = parsed.data.stock;
+  revalidatePath('/', 'layout');
+  return {ok: true};
 }

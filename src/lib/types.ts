@@ -46,6 +46,8 @@ export type Product = {
 export type ProductFilters = {
   department?: Department;
   categorySlug?: string;
+  tag?: string;
+  limit?: number;
   sort?: 'featured' | 'newest' | 'price-asc' | 'price-desc';
 };
 

@@ -10,12 +10,14 @@ export async function listProducts(filters: ProductFilters = {}): Promise<Produc
   const category = filters.categorySlug
     ? categories.find((c) => c.slug === filters.categorySlug)
     : undefined;
-  return products.filter(
+  const matches = products.filter(
     (p) =>
       p.status === 'active' &&
       (!filters.department || p.department === filters.department) &&
-      (!filters.categorySlug || p.categoryId === category?.id),
+      (!filters.categorySlug || p.categoryId === category?.id) &&
+      (!filters.tag || p.tags.includes(filters.tag)),
   );
+  return filters.limit ? matches.slice(0, filters.limit) : matches;
 }
 
 export async function getProduct(slug: string): Promise<Product | null> {

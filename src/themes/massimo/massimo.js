@@ -371,6 +371,12 @@ export const massimoTheme = {
       "variant:destructive": {
         "backgroundColor": "var(--color-error-muted)",
         "color": "var(--color-on-error-muted)"
+      },
+      "variant:secondary": {
+        "backgroundColor": "transparent",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "var(--color-text-primary)"
       }
     },
     "badge": {
@@ -554,6 +560,12 @@ export const massimoTheme = {
     "section": {
       "base": {
         "padding": "var(--spacing-3)"
+      }
+    },
+    "top-nav-heading": {
+      "base": {
+        "fontFamily": "var(--font-family-heading)",
+        "letterSpacing": "0.18em"
       }
     }
   },

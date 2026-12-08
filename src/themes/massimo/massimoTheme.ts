@@ -16,6 +16,20 @@ export const massimoTheme = defineTheme({
     scale: {base: 15, ratio: 1.25},
   },
   radius: {base: 0, multiplier: 0},
+  components: {
+    // ITURA-style outlined secondary action instead of a grey fill.
+    button: {
+      'variant:secondary': {
+        backgroundColor: 'transparent',
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        borderColor: 'var(--color-text-primary)',
+      },
+    },
+    'top-nav-heading': {
+      base: {fontFamily: 'var(--font-family-heading)', letterSpacing: '0.18em'},
+    },
+  },
   tokens: {
     '--color-background-body': ['#faf8f4', '#faf8f4'],
     '--color-background-surface': ['#faf8f4', '#faf8f4'],

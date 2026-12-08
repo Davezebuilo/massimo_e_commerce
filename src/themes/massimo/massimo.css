@@ -706,6 +706,13 @@
     color: var(--color-on-error-muted);
   }
 
+  .astryx-button[data-variant="secondary"] {
+    background-color: transparent;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--color-text-primary);
+  }
+
   .astryx-badge[data-variant="neutral"] {
     background-color: var(--color-background-gray);
     color: var(--color-text-gray);
@@ -1504,6 +1511,11 @@
 
   .astryx-section {
     --astryx-section-padding: var(--spacing-3);
+  }
+
+  .astryx-top-nav-heading {
+    font-family: var(--font-family-heading);
+    letter-spacing: 0.18em;
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }

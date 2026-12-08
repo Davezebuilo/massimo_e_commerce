@@ -6,6 +6,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
 import {ClickableCard} from '@astryxdesign/core/ClickableCard';
 import {Section} from '@astryxdesign/core/Section';
+import {Card} from '@astryxdesign/core/Card';
 import {Link} from '@astryxdesign/core/Link';
 import {listProducts} from '@/lib/api/catalog';
 import type {Product} from '@/lib/types';
@@ -132,7 +133,9 @@ function Services() {
     <Grid columns={{minWidth: 220, max: 3}} gap={6}>
       {services.map((s) => (
         <VStack key={s.figure} gap={4}>
-          <HairlineFigure name={s.figure} label={s.label} />
+          <Card variant="ink" padding={4}>
+            <HairlineFigure name={s.figure} label={s.label} />
+          </Card>
           <VStack gap={1}>
             <Text weight="medium">{s.title}</Text>
             <Text color="secondary">{s.body}</Text>

@@ -53,6 +53,10 @@ export const massimoTheme = defineTheme({
     section: {
       'variant:ink': {backgroundColor: 'var(--massimo-ink)', color: 'var(--massimo-on-ink)'},
     },
+    // The same ink as a contained box (Section bleeds to the page edges): <Card variant="ink">.
+    card: {
+      'variant:ink': {backgroundColor: 'var(--massimo-ink)', color: 'var(--massimo-on-ink)', borderColor: 'var(--massimo-ink)'},
+    },
     // Full-width slides (the hero slideshow): the scroller fills the carousel instead of sizing to its items.
     'carousel-scroller': {
       base: {flexGrow: '1', minWidth: '0', width: '100%'},

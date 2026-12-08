@@ -1552,6 +1552,12 @@
   }
   }
 
+  .astryx-card[data-variant="ink"] {
+    background-color: var(--massimo-ink);
+    color: var(--massimo-on-ink);
+    border-color: var(--massimo-ink);
+  }
+
   .astryx-section {
     --astryx-section-padding: var(--spacing-3);
   }

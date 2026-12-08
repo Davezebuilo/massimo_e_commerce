@@ -28,6 +28,12 @@ declare module '@astryxdesign/core/ProgressBar' {
   }
 }
 
+declare module '@astryxdesign/core/Card' {
+  interface CardVariantMap {
+    'ink': true;
+  }
+}
+
 declare module '@astryxdesign/core/Section' {
   interface SectionVariantMap {
     'ink': true;

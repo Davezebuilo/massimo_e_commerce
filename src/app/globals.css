@@ -10,3 +10,41 @@
 .massimo-hero-dots button[aria-label='Go to next page'] {
   display: none;
 }
+
+/*
+ * Nav icon micro interactions: each icon moves in its own small way on hover, all of them press in,
+ * and the bag and wishlist icons pop when something is added. Quick, and off for reduced motion.
+ */
+.massimo-nav-icon .astryx-icon {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), color 180ms ease;
+}
+.massimo-nav-bag .astryx-icon {
+  transform-origin: 50% 15%;
+}
+@media (hover: hover) {
+  .massimo-nav-search:hover .astryx-icon { transform: rotate(-12deg) scale(1.06); }
+  .massimo-nav-account:hover .astryx-icon { transform: translateY(-0.125rem); }
+  .massimo-nav-wishlist:hover .astryx-icon { transform: scale(1.12); }
+  .massimo-nav-bag:hover .astryx-icon { transform: rotate(-8deg); }
+}
+.massimo-nav-icon:active .astryx-icon {
+  transform: scale(0.88);
+  transition-duration: 80ms;
+}
+/* A saved wishlist shows a filled heart in the accent colour. */
+.massimo-nav-wishlist.is-saved .astryx-icon {
+  color: var(--color-accent);
+}
+.massimo-nav-pop {
+  animation: massimo-nav-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes massimo-nav-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  65% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .massimo-nav-icon .astryx-icon { transition: color 180ms ease; transform: none !important; }
+  .massimo-nav-pop { animation: none; }
+}

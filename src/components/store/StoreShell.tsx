@@ -18,6 +18,9 @@ import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Divider} from '@astryxdesign/core/Divider';
 import {HeartIcon, ShoppingBagIcon, UserIcon} from '@heroicons/react/24/outline';
+import {HeartIcon as HeartSolidIcon} from '@heroicons/react/24/solid';
+import {useState, useSyncExternalStore} from 'react';
+import {useWishlist} from '@/lib/stores/wishlist';
 import {site} from '@/config/site';
 import {footerColumns} from '@/config/nav';
 import type {Currency} from '@/config/site';
@@ -77,9 +80,9 @@ function Header({categories}: {categories: Props['categories']}) {
       }
       endContent={
         <>
-          <IconButton label="Search" tooltip="Search" variant="ghost" href="/search" icon={<Icon icon="search" size="sm" />} />
-          <IconButton label="Account" tooltip="Account" variant="ghost" href="/account" icon={<Icon icon={UserIcon} size="sm" />} />
-          <IconButton label="Wishlist" tooltip="Wishlist" variant="ghost" href="/wishlist" icon={<Icon icon={HeartIcon} size="sm" />} />
+          <IconButton className="massimo-nav-icon massimo-nav-search" label="Search" tooltip="Search" variant="ghost" href="/search" icon={<Icon icon="search" size="sm" />} />
+          <IconButton className="massimo-nav-icon massimo-nav-account" label="Account" tooltip="Account" variant="ghost" href="/account" icon={<Icon icon={UserIcon} size="sm" />} />
+          <WishlistButton />
           <BagButton />
         </>
       }
@@ -87,13 +90,51 @@ function Header({categories}: {categories: Props['categories']}) {
   );
 }
 
+const useIsClient = () => useSyncExternalStore(() => () => {}, () => true, () => false);
+
+/**
+ * Counts how many times `value` has gone up since the page was ready, so an icon can pop when
+ * something is added. Ignores the jump from the server's empty bag to the saved one on load.
+ */
+function useIncreaseCount(value: number) {
+  const isClient = useIsClient();
+  const [seen, setSeen] = useState({value, isClient});
+  const [increases, setIncreases] = useState(0);
+  if (seen.value !== value || seen.isClient !== isClient) {
+    if (seen.isClient && value > seen.value) setIncreases(increases + 1);
+    setSeen({value, isClient});
+  }
+  return increases;
+}
+
+/** The nav icon, remounted on each increase so the pop animation plays again. */
+function NavIcon({icon, increases}: {icon: React.ComponentProps<typeof Icon>['icon']; increases: number}) {
+  return <Icon key={increases} icon={icon} size="sm" className={increases > 0 ? 'massimo-nav-pop' : undefined} />;
+}
+
+function WishlistButton() {
+  const count = useWishlist().length;
+  const increases = useIncreaseCount(count);
+  return (
+    <IconButton
+      className={`massimo-nav-icon massimo-nav-wishlist${count > 0 ? ' is-saved' : ''}`}
+      label={count > 0 ? `Wishlist, ${count} saved` : 'Wishlist'}
+      tooltip="Wishlist"
+      variant="ghost"
+      href="/wishlist"
+      icon={<NavIcon icon={count > 0 ? HeartSolidIcon : HeartIcon} increases={increases} />}
+    />
+  );
+}
+
 function BagButton() {
   const count = bagCount(useBag());
   const {open} = useBagDrawer();
-  const icon = <Icon icon={ShoppingBagIcon} size="sm" />;
+  const icon = <NavIcon icon={ShoppingBagIcon} increases={useIncreaseCount(count)} />;
   return count > 0 ? (
     // Icon-only buttons drop endContent, so the count is the visible label; aria-label gives it meaning.
     <Button
+      className="massimo-nav-icon massimo-nav-bag"
       label={String(count)}
       aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
       variant="ghost"
@@ -101,7 +142,7 @@ function BagButton() {
       onClick={open}
     />
   ) : (
-    <IconButton label="Bag" tooltip="Bag" variant="ghost" icon={icon} onClick={open} />
+    <IconButton className="massimo-nav-icon massimo-nav-bag" label="Bag" tooltip="Bag" variant="ghost" icon={icon} onClick={open} />
   );
 }
 

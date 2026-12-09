@@ -200,10 +200,14 @@ src/lib/types.ts                 shared types = Drizzle inferred types + Zod sch
 **Phase 2 — Admin console (frontend, mock data)**
 Admin shell, overview, products list + editor, inventory, orders list + detail, customers, settings.
 
-**Phase 3 — Backend**
+> **Scope decision (2026-12-09):** this is a portfolio piece and will not be published. Everything stays on
+> mock data in `src/lib/api/_mock/`; Phases 3 and 4 are out of scope and kept below only as a record of how
+> the platform would go to production.
+
+**Phase 3 — Backend** *(out of scope: portfolio piece, mock data only)*
 Neon + Drizzle schema & migrations, seed from fixtures, Better Auth with roles, swap API bodies, R2 uploads, Paystack + Stripe + webhooks, transactional emails (order confirmation, shipped), ISR revalidation.
 
-**Phase 4 — Launch hardening**
+**Phase 4 — Launch hardening** *(out of scope)*
 SEO (metadata, sitemap, Product JSON-LD), analytics, accessibility pass, performance (image sizes, LCP), error monitoring, rate limiting on auth/checkout.
 
 **V2 backlog**: reviews & ratings, discount codes, back-in-stock alerts, gift cards, multi-language.

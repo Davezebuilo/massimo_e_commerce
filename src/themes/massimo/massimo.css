@@ -1561,6 +1561,12 @@
     color: var(--massimo-on-ink);
   }
 
+  .astryx-token[data-color="sold-out"] {
+    background-color: var(--color-error);
+    color: var(--color-on-error);
+    border-color: var(--color-error);
+  }
+
   .astryx-carousel-scroller {
     flex-grow: 1;
     min-width: 0;

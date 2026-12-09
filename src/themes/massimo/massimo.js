@@ -612,6 +612,13 @@ export const massimoTheme = {
         "color": "var(--massimo-on-ink)"
       }
     },
+    "token": {
+      "color:sold-out": {
+        "backgroundColor": "var(--color-error)",
+        "color": "var(--color-on-error)",
+        "borderColor": "var(--color-error)"
+      }
+    },
     "carousel-scroller": {
       "base": {
         "flexGrow": "1",

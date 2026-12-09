@@ -53,6 +53,10 @@ export const massimoTheme = defineTheme({
     section: {
       'variant:ink': {backgroundColor: 'var(--massimo-ink)', color: 'var(--massimo-on-ink)'},
     },
+    // A solid red label for sold-out products, laid over the card image: <Token color="sold-out">.
+    token: {
+      'color:sold-out': {backgroundColor: 'var(--color-error)', color: 'var(--color-on-error)', borderColor: 'var(--color-error)'},
+    },
     // Full-width slides (the hero slideshow): the scroller fills the carousel instead of sizing to its items.
     'carousel-scroller': {
       base: {flexGrow: '1', minWidth: '0', width: '100%'},

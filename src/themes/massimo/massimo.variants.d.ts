@@ -33,3 +33,9 @@ declare module '@astryxdesign/core/Section' {
     'ink': true;
   }
 }
+
+declare module '@astryxdesign/core/Token' {
+  interface TokenColorMap {
+    'sold-out': true;
+  }
+}
